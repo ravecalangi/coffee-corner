@@ -1,0 +1,720 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Coffee Corner Café — Specialty Coffee & Cozy Corner</title>
+  <style>
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400;1,600&family=DM+Sans:wght@300;400;500;600&family=Playfair+Display:ital,wght@1,400;1,700&display=swap');
+
+:root {
+  --bg:#0F172A;--bg2:#1E293B;--bg3:#243044;--fg:#F8FAFC;--fg-soft:#CBD5E1;--muted:#94A3B8;
+  --gold:#CBA135;--gold-light:#E8C668;--gold-dark:#A07C24;
+  --border:rgba(203,161,53,0.15);--border-soft:rgba(248,250,252,0.08);
+  --font-display:'Cormorant Garamond',serif;--font-serif:'Playfair Display',serif;--font-body:'DM Sans',sans-serif;
+  --topbar-h:40px;--nav-h:72px;--radius:4px;--transition:0.3s cubic-bezier(0.4,0,0.2,1);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;font-size:16px;overflow-x:hidden;overflow-y:scroll;}
+body{background:var(--bg);color:var(--fg);font-family:var(--font-body);min-height:100vh;overflow:hidden;-webkit-font-smoothing:antialiased;}
+img{display:block;max-width:100%;}
+a{color:inherit;text-decoration:none;}
+button{cursor:pointer;border:none;background:none;font-family:inherit;}
+ul{list-style:none;}
+
+.eyebrow{display:inline-flex;align-items:center;gap:12px;font-family:var(--font-body);font-size:0.65rem;font-weight:600;letter-spacing:0.28em;text-transform:uppercase;color:var(--gold);margin-bottom:14px;}
+.eyebrow::before,.eyebrow::after{content:'';display:block;width:24px;height:1px;background:var(--gold);}
+.section-title{font-family:var(--font-display);font-weight:300;font-size:clamp(2.8rem,5vw,4.8rem);line-height:1.0;letter-spacing:-0.01em;}
+.section-title em{font-style:italic;color:var(--gold);}
+.gold-line{width:48px;height:1px;background:var(--gold);margin:20px 0 28px;}
+.btn-gold{display:inline-flex;align-items:center;gap:10px;background:var(--gold);color:var(--bg);font-family:var(--font-body);font-size:0.72rem;font-weight:600;letter-spacing:0.18em;text-transform:uppercase;padding:14px 36px;border:none;transition:var(--transition);}
+.btn-gold:hover{background:var(--gold-light);transform:translateY(-2px);box-shadow:0 12px 32px rgba(203,161,53,0.25);}
+.btn-outline{display:inline-flex;align-items:center;gap:10px;background:transparent;color:var(--gold);font-family:var(--font-body);font-size:0.72rem;font-weight:600;letter-spacing:0.18em;text-transform:uppercase;padding:13px 36px;border:1px solid var(--gold);transition:var(--transition);}
+.btn-outline:hover{background:var(--gold);color:var(--bg);}
+
+.topbar{position:fixed;top:0;left:0;right:0;height:var(--topbar-h);background:var(--bg);border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;padding:0 80px;z-index:300;font-size:0.68rem;color:var(--muted);letter-spacing:0.12em;transition:opacity 0.3s,transform 0.3s;}
+.topbar.scrolled{opacity:0;transform:translateY(-100%);pointer-events:none;}
+.topbar-left,.topbar-right{display:flex;align-items:center;gap:28px;}
+.topbar-item{display:flex;align-items:center;gap:7px;}
+.topbar-item svg{width:12px;height:12px;color:var(--gold);flex-shrink:0;}
+.topbar-item span{color:var(--fg-soft);}
+.topbar-social{width:24px;height:24px;border:1px solid var(--border-soft);display:flex;align-items:center;justify-content:center;transition:var(--transition);}
+.topbar-social:hover{border-color:var(--gold);background:rgba(203,161,53,0.1);}
+.topbar-social svg{width:11px;height:11px;}
+
+.navbar{position:fixed;top:var(--topbar-h);left:0;right:0;height:var(--nav-h);display:flex;align-items:center;justify-content:space-between;padding:0 80px;background:rgba(15,23,42,0.92);backdrop-filter:blur(16px);border-bottom:1px solid var(--border);z-index:299;transition:top 0.35s ease,background 0.3s;}
+.navbar.topbar-gone{top:0;background:rgba(15,23,42,0.98);}
+.logo{display:flex;align-items:center;gap:12px;}
+.logo-mark{width:36px;height:36px;border:1px solid var(--gold);display:flex;align-items:center;justify-content:center;position:relative;}
+.logo-mark::before{content:'';position:absolute;inset:3px;border:1px solid rgba(203,161,53,0.3);}
+.logo-mark svg{width:16px;height:16px;color:var(--gold);}
+.logo-name{font-family:var(--font-display);font-size:1.7rem;font-weight:300;letter-spacing:0.18em;color:var(--fg);text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%;}
+.nav-links{display:flex;align-items:center;gap:2px;}
+.nav-links a{font-size:0.68rem;font-weight:600;letter-spacing:0.20em;text-transform:uppercase;color:var(--muted);padding:8px 14px;transition:color 0.2s;position:relative;}
+.nav-links a::after{content:'';position:absolute;bottom:4px;left:14px;right:14px;height:1px;background:var(--gold);transform:scaleX(0);transition:transform 0.3s;}
+.nav-links a:hover,.nav-links a.active{color:var(--fg);}
+.nav-links a:hover::after,.nav-links a.active::after{transform:scaleX(1);}
+.nav-cta{background:var(--gold);color:var(--bg) !important;font-size:0.68rem !important;font-weight:700 !important;padding:10px 24px !important;letter-spacing:0.16em !important;margin-left:8px;transition:var(--transition) !important;}
+.nav-cta::after{display:none !important;}
+.nav-cta:hover{background:var(--gold-light) !important;}
+.burger{display:none;flex-direction:column;gap:5px;width:36px;height:36px;border:1px solid var(--border);padding:8px;z-index:2;transition:border-color 0.2s;}
+.burger:hover{border-color:var(--gold);}
+.burger span{display:block;height:1.5px;background:var(--fg);transition:0.3s;transform-origin:center;}
+.burger.open span:nth-child(1){transform:translateY(6.5px) rotate(45deg);}
+.burger.open span:nth-child(2){opacity:0;transform:scaleX(0);}
+.burger.open span:nth-child(3){transform:translateY(-6.5px) rotate(-45deg);}
+.mobile-drawer{position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(15,23,42,0.97);backdrop-filter:blur(20px);z-index:298;display:flex;flex-direction:column;justify-content:center;padding:80px 40px;opacity:0;pointer-events:none;transition:opacity 0.3s;}
+.mobile-drawer.open{opacity:1;pointer-events:all;}
+.mobile-drawer a{font-family:var(--font-display);font-size:3rem;font-weight:300;letter-spacing:0.06em;color:var(--fg-soft);padding:14px 0;border-bottom:1px solid var(--border-soft);transition:color 0.2s;display:block;}
+.mobile-drawer a:hover{color:var(--gold);}
+.mobile-drawer .drawer-cta{margin-top:32px;background:var(--gold);color:var(--bg);font-family:var(--font-body);font-size:0.72rem;font-weight:700;letter-spacing:0.20em;text-transform:uppercase;padding:16px 36px;text-align:center;display:block;}
+.drawer-info{margin-top:48px;display:flex;gap:24px;flex-wrap:wrap;}
+.drawer-info .topbar-item{font-size:0.72rem;}
+
+.footer{background:var(--bg);border-top:1px solid var(--border);padding:72px 80px 0;}
+.footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:56px;padding-bottom:56px;border-bottom:1px solid var(--border);}
+.footer-brand .logo-name{font-size:1.5rem;display:block;margin-bottom:16px;}
+.footer-brand p{font-size:0.82rem;color:var(--muted);line-height:1.85;max-width:280px;margin-bottom:24px;}
+.footer-socials{display:flex;gap:10px;}
+.footer-social{width:36px;height:36px;border:1px solid var(--border);display:flex;align-items:center;justify-content:center;transition:var(--transition);}
+.footer-social:hover{border-color:var(--gold);background:rgba(203,161,53,0.1);}
+.footer-social svg{width:14px;height:14px;color:var(--muted);}
+.footer-social:hover svg{color:var(--gold);}
+.footer-col h5{font-family:var(--font-body);font-size:0.68rem;font-weight:700;letter-spacing:0.22em;text-transform:uppercase;color:var(--gold);margin-bottom:22px;}
+.footer-links{display:flex;flex-direction:column;gap:10px;}
+.footer-links a{font-size:0.82rem;color:var(--muted);transition:color 0.2s;letter-spacing:0.02em;}
+.footer-links a:hover{color:var(--fg);}
+.footer-links li{font-size:0.82rem;color:var(--muted);}
+.footer-hours li{display:flex;justify-content:space-between;font-size:0.80rem;color:var(--muted);padding:8px 0;border-bottom:1px solid var(--border-soft);}
+.footer-hours li span:last-child{color:var(--fg-soft);}
+.footer-bottom{padding:22px 0;display:flex;justify-content:space-between;align-items:center;}
+.footer-copy{font-size:0.74rem;color:var(--muted);}
+.footer-copy span{color:var(--gold);}
+
+.chat-fab{position:fixed;bottom:28px;right:28px;width:54px;height:54px;background:var(--gold);border-radius:50%;display:flex;align-items:center;justify-content:center;z-index:1000;box-shadow:0 8px 32px rgba(203,161,53,0.40);transition:transform 0.25s,opacity 0.25s;}
+.chat-fab:hover{transform:scale(1.08);}
+.chat-fab .icon-open{display:flex;align-items:center;justify-content:center;}
+.chat-fab .icon-close{display:none;align-items:center;justify-content:center;}
+.chat-fab.open .icon-open{display:none;}
+.chat-fab.open .icon-close{display:flex;}
+.chat-fab svg{width:22px;height:22px;color:var(--bg);}
+.chat-hint{position:fixed;bottom:96px;right:28px;background:var(--bg3);border:1px solid var(--border);color:var(--fg);font-size:0.76rem;padding:9px 16px;border-radius:12px 12px 0 12px;z-index:999;white-space:nowrap;animation:hintFade 0.4s ease-out forwards;box-shadow:0 4px 16px rgba(0,0,0,0.4);pointer-events:none;}
+.chat-hint::after{content:'';position:absolute;bottom:-7px;right:16px;border-left:7px solid transparent;border-top:7px solid var(--bg3);}
+@keyframes hintFade{from{opacity:0;transform:translateY(8px);}to{opacity:1;transform:translateY(0);}}
+.chat-window{position:fixed;bottom:92px;right:28px;width:360px;height:480px;max-height:calc(100vh - 110px);background:var(--bg2);border:1px solid var(--border);border-radius:16px;z-index:1000;display:none;flex-direction:column;overflow:hidden;box-shadow:0 16px 56px rgba(0,0,0,0.6);}
+.chat-window.open{display:flex;animation:chatIn 0.26s ease-out;}
+@keyframes chatIn{from{opacity:0;transform:translateY(12px) scale(0.98);}to{opacity:1;transform:translateY(0) scale(1);}}
+.chat-head{background:linear-gradient(135deg,var(--bg3),#2d3d52);border-bottom:1px solid var(--border);padding:16px 18px;display:flex;align-items:center;gap:12px;flex-shrink:0;}
+.chat-head-av{width:36px;height:36px;background:rgba(203,161,53,0.15);border:1px solid var(--gold);border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.chat-head-av svg{width:16px;height:16px;color:var(--gold);}
+.chat-head-name{font-family:var(--font-display);font-size:1rem;letter-spacing:0.08em;color:var(--fg);line-height:1;}
+.chat-head-status{font-size:0.65rem;color:var(--muted);margin-top:3px;display:flex;align-items:center;gap:5px;}
+.status-dot{width:6px;height:6px;background:#4ade80;border-radius:50%;}
+.chat-x{margin-left:auto;width:28px;height:28px;background:rgba(255,255,255,0.06);border-radius:50%;display:flex;align-items:center;justify-content:center;transition:background 0.2s;}
+.chat-x:hover{background:rgba(255,255,255,0.12);}
+.chat-x svg{width:12px;height:12px;color:var(--muted);}
+.chat-msgs{flex:1;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:10px;scroll-behavior:smooth;}
+.chat-msgs::-webkit-scrollbar{width:3px;}
+.chat-msgs::-webkit-scrollbar-thumb{background:var(--border);border-radius:3px;}
+.msg{display:flex;gap:8px;max-width:88%;}
+.msg.bot{align-self:flex-start;}
+.msg.user{align-self:flex-end;flex-direction:row-reverse;}
+.msg-av{width:26px;height:26px;background:rgba(203,161,53,0.12);border:1px solid var(--border);border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:2px;}
+.msg-av svg{width:12px;height:12px;color:var(--gold);}
+.msg-bubble{padding:9px 13px;border-radius:12px;font-size:0.80rem;line-height:1.6;}
+.msg.bot .msg-bubble{background:var(--bg3);color:var(--fg);border-radius:3px 12px 12px 12px;}
+.msg.user .msg-bubble{background:var(--gold);color:var(--bg);border-radius:12px 3px 12px 12px;}
+.typing-bubble{display:flex;gap:4px;align-items:center;padding:10px 13px;background:var(--bg3);border-radius:3px 12px 12px 12px;width:fit-content;}
+.typing-bubble span{width:6px;height:6px;background:var(--muted);border-radius:50%;animation:bounce 1.2s infinite;}
+.typing-bubble span:nth-child(2){animation-delay:0.2s;}
+.typing-bubble span:nth-child(3){animation-delay:0.4s;}
+@keyframes bounce{0%,60%,100%{transform:translateY(0);opacity:0.5;}30%{transform:translateY(-5px);opacity:1;}}
+.chat-quick{padding:0 16px 10px;display:flex;flex-wrap:wrap;gap:6px;}
+.quick-btn{background:transparent;color:var(--gold);border:1px solid rgba(203,161,53,0.3);font-size:0.70rem;padding:5px 12px;border-radius:20px;transition:var(--transition);font-family:var(--font-body);white-space:nowrap;}
+.quick-btn:hover{background:var(--gold);color:var(--bg);border-color:var(--gold);}
+.chat-input-row{padding:12px 16px;display:flex;gap:8px;border-top:1px solid var(--border-soft);flex-shrink:0;align-items:center;}
+.chat-input{flex:1;background:var(--bg3);border:1px solid var(--border-soft);color:var(--fg);font-family:var(--font-body);font-size:0.80rem;padding:9px 13px;border-radius:8px;outline:none;transition:border-color 0.2s;}
+.chat-input::placeholder{color:var(--muted);}
+.chat-input:focus{border-color:var(--gold);}
+.chat-send{width:36px;height:36px;background:var(--gold);border-radius:8px;display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:var(--transition);}
+.chat-send:hover{background:var(--gold-light);transform:scale(1.05);}
+.chat-send svg{width:15px;height:15px;color:var(--bg);}
+
+.form-wrap{background:var(--bg2);border:1px solid var(--border);padding:44px 40px;position:relative;}
+.form-wrap::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;background:var(--gold);}
+.form-group{margin-bottom:22px;}
+.form-group label{display:block;font-size:0.65rem;font-weight:700;letter-spacing:0.18em;text-transform:uppercase;color:var(--muted);margin-bottom:8px;}
+.form-group label em{color:var(--gold);font-style:normal;}
+.form-group input,.form-group textarea,.form-group select{width:100%;padding:13px 16px;font-size:0.88rem;font-family:var(--font-body);color:var(--fg);background:var(--bg3);border:1px solid var(--border-soft);outline:none;transition:border-color 0.2s,box-shadow 0.2s;border-radius:0;appearance:none;}
+.form-group input::placeholder,.form-group textarea::placeholder{color:rgba(148,163,184,0.4);}
+.form-group input:focus,.form-group textarea:focus,.form-group select:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(203,161,53,0.10);}
+.form-group textarea{resize:vertical;min-height:120px;line-height:1.65;}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;}
+.form-submit{width:100%;padding:15px;background:var(--gold);color:var(--bg);font-family:var(--font-body);font-size:0.72rem;font-weight:700;letter-spacing:0.22em;text-transform:uppercase;border:none;cursor:pointer;transition:var(--transition);margin-top:8px;display:flex;align-items:center;justify-content:center;gap:8px;}
+.form-submit:hover{background:var(--gold-light);transform:translateY(-2px);}
+.form-submit:disabled{opacity:0.5;cursor:not-allowed;transform:none;}
+.form-success{display:none;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:60px 20px;min-height:320px;}
+.form-success.show{display:flex;}
+.success-icon{font-size:48px;margin-bottom:20px;animation:pop 0.4s cubic-bezier(0.34,1.56,0.64,1);}
+@keyframes pop{from{transform:scale(0);}to{transform:scale(1);}}
+.form-success h3{font-family:var(--font-display);font-size:2rem;font-weight:300;letter-spacing:0.08em;margin-bottom:10px;}
+.form-success p{font-size:0.84rem;color:var(--muted);line-height:1.7;max-width:260px;}
+.reset-btn{margin-top:24px;padding:10px 28px;font-family:var(--font-body);font-size:0.70rem;font-weight:700;letter-spacing:0.18em;text-transform:uppercase;background:transparent;color:var(--gold);border:1px solid var(--gold);cursor:pointer;transition:var(--transition);}
+.reset-btn:hover{background:var(--gold);color:var(--bg);}
+
+.fade-in{opacity:0;transform:translateY(24px);transition:opacity 0.7s ease,transform 0.7s ease;}
+.fade-in.visible{opacity:1;transform:translateY(0);}
+
+.hero{
+  position:relative;
+  height:100svh;
+  display:flex;
+  flex-direction:column;
+  overflow:hidden;
+}
+.hero-parallax{position:absolute;inset:0;z-index:0;}
+.hero-parallax img{width:100%;height:110%;object-fit:cover;filter:brightness(0.22) saturate(0.5);transform-origin:top center;}
+.hero-parallax::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(15,23,42,0.95) 0%,rgba(15,23,42,0.6) 50%,rgba(15,23,42,0.30) 100%);}
+.hero-parallax::after{content:'';position:absolute;bottom:0;left:0;right:0;height:200px;background:linear-gradient(to top,var(--bg) 0%,transparent 100%);}
+.hero-corner{position:absolute;top:calc(var(--topbar-h) + var(--nav-h) + 40px);right:80px;width:140px;height:140px;border:1px solid rgba(203,161,53,0.2);z-index:2;}
+.hero-corner::before{content:'';position:absolute;inset:12px;border:1px solid rgba(203,161,53,0.10);}
+.hero-corner::after{content:'';position:absolute;top:-1px;right:-1px;width:32px;height:32px;background:var(--gold);}
+
+.hero-body{
+  position:relative;
+  z-index:3;
+  flex:1;
+  display:flex;
+  align-items:center;
+  padding:calc(var(--topbar-h) + var(--nav-h) + 40px) 80px 80px;
+  gap:60px;
+}
+
+.hero-left{flex:1.1;max-width:640px;}
+.hero-tag{display:inline-flex;align-items:center;gap:10px;font-size:0.64rem;font-weight:600;letter-spacing:0.32em;text-transform:uppercase;color:var(--gold);margin-bottom:16px;}
+.hero-tag::before,.hero-tag::after{content:'';display:block;width:20px;height:1px;background:var(--gold);}
+.hero-h1{font-family:var(--font-display);font-weight:300;font-size:clamp(2.6rem,5.5vw,6rem);line-height:0.92;letter-spacing:-0.01em;text-transform:uppercase;}
+.hero-h1 .italic-line{display:block;font-style:italic;color:var(--gold);font-size:1.15em;}
+.hero-h1 .plain-line{display:block;}
+.hero-h1 .sub-line{display:block;font-size:0.42em;color:var(--fg-soft);letter-spacing:0.22em;font-style:normal;margin-top:10px;line-height:1.4;}
+.hero-p{margin-top:18px;max-width:460px;font-size:0.86rem;color:var(--muted);line-height:1.8;padding-left:16px;border-left:1px solid var(--gold);}
+.hero-cta{margin-top:26px;display:flex;align-items:center;gap:18px;flex-wrap:wrap;}
+.hero-right{flex:1;display:flex;justify-content:flex-end;align-items:center;}
+.hero-card-stack{position:relative;width:clamp(220px,28vw,380px);}
+.hero-img-main{width:100%;aspect-ratio:3/4;object-fit:cover;filter:contrast(1.05) saturate(1.1) brightness(0.85);display:block;}
+.hero-img-badge{position:absolute;bottom:-24px;left:-24px;width:110px;height:110px;background:var(--gold);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;}
+.hero-img-badge .num{font-family:var(--font-display);font-size:2.2rem;font-weight:300;color:var(--bg);line-height:1;}
+.hero-img-badge .label{font-size:0.56rem;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;color:var(--bg);line-height:1.3;margin-top:4px;}
+
+.strip{background:var(--gold);padding:0;overflow:hidden;display:flex;height:44px;align-items:center;position:relative;z-index:10;}
+.strip-track{display:flex;align-items:center;gap:0;animation:marquee 28s linear infinite;white-space:nowrap;}
+.strip-item{font-family:var(--font-body);font-size:0.64rem;font-weight:700;letter-spacing:0.28em;text-transform:uppercase;color:var(--bg);padding:0 32px;display:flex;align-items:center;gap:16px;}
+.strip-item::after{content:'✦';font-size:0.5rem;opacity:0.6;}
+@keyframes marquee{from{transform:translateX(0);}to{transform:translateX(-50%);}}
+
+.featured{padding:120px 80px;background:var(--bg);}
+.featured-header{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:64px;gap:20px;}
+.featured-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;}
+.feat-card{background:var(--bg2);position:relative;overflow:hidden;cursor:pointer;transition:transform 0.4s ease;}
+.feat-card:hover{transform:translateY(-6px);}
+.feat-card-img{width:100%;height:280px;object-fit:cover;filter:saturate(0.9) brightness(0.85);transition:filter 0.4s ease,transform 0.5s ease;display:block;}
+.feat-card:hover .feat-card-img{filter:saturate(1.1) brightness(0.95);transform:scale(1.04);}
+.feat-card-tag{position:absolute;top:18px;left:18px;background:var(--gold);color:var(--bg);font-size:0.60rem;font-weight:700;letter-spacing:0.18em;text-transform:uppercase;padding:5px 12px;}
+.feat-card-body{padding:24px 26px 28px;border-top:1px solid var(--border);}
+.feat-card-body h4{font-family:var(--font-display);font-size:1.4rem;font-weight:400;letter-spacing:0.04em;margin-bottom:8px;}
+.feat-card-body p{font-size:0.80rem;color:var(--muted);line-height:1.65;margin-bottom:16px;}
+.feat-card-footer{display:flex;justify-content:space-between;align-items:center;}
+.feat-price{font-family:var(--font-display);font-size:1.5rem;font-weight:300;color:var(--gold);}
+.feat-order{font-size:0.66rem;font-weight:700;letter-spacing:0.18em;text-transform:uppercase;color:var(--gold);border:1px solid rgba(203,161,53,0.35);padding:7px 16px;transition:var(--transition);background:transparent;}
+.feat-order:hover{background:var(--gold);color:var(--bg);border-color:var(--gold);}
+
+.about-strip{background:var(--bg2);padding:120px 80px;display:grid;grid-template-columns:1fr 1fr;gap:100px;align-items:center;}
+.about-img-group{position:relative;}
+.about-img-main{width:75%;aspect-ratio:4/5;object-fit:cover;filter:contrast(1.05) saturate(1.1) brightness(0.88);display:block;}
+.about-img-accent{position:absolute;bottom:-30px;right:0;width:50%;aspect-ratio:1;object-fit:cover;border:4px solid var(--bg2);filter:contrast(1.05) saturate(1.15) brightness(0.90);}
+.about-img-line{position:absolute;bottom:-30px;left:0;width:75%;height:1px;background:var(--gold);}
+.about-content p{font-size:0.87rem;color:var(--muted);line-height:1.90;margin-bottom:16px;}
+
+.gallery-strip{padding:100px 0;background:var(--bg);overflow:hidden;}
+.gallery-strip-head{text-align:center;padding:0 80px;margin-bottom:56px;}
+.gallery-strip-head .gold-line{margin:20px auto 28px;}
+.gallery-row{display:flex;gap:3px;}
+.gallery-cell{flex:1;height:320px;overflow:hidden;position:relative;cursor:pointer;}
+.gallery-cell img{width:100%;height:100%;object-fit:cover;filter:saturate(0.75) brightness(0.75);transition:filter 0.5s ease,transform 0.5s ease;}
+.gallery-cell:hover img{filter:saturate(1.1) brightness(0.95);transform:scale(1.05);}
+.gallery-cell-label{position:absolute;bottom:0;left:0;right:0;padding:18px 20px;background:linear-gradient(to top,rgba(15,23,42,0.85),transparent);font-family:var(--font-display);font-size:1.1rem;font-weight:300;letter-spacing:0.06em;color:var(--fg);opacity:0;transition:opacity 0.3s;}
+.gallery-cell:hover .gallery-cell-label{opacity:1;}
+
+.reserve-section{padding:120px 80px;background:var(--bg2);}
+.reserve-inner{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:1fr 1.3fr;gap:80px;align-items:start;}
+.reserve-left p{font-size:0.87rem;color:var(--muted);line-height:1.85;margin-bottom:36px;}
+.reserve-info{display:flex;flex-direction:column;gap:20px;}
+.r-info-item{display:flex;align-items:center;gap:16px;}
+.r-info-icon{width:44px;height:44px;background:rgba(203,161,53,0.08);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.r-info-icon svg{width:18px;height:18px;color:var(--gold);}
+.r-info-label{font-size:0.64rem;font-weight:700;letter-spacing:0.18em;text-transform:uppercase;color:var(--muted);}
+.r-info-val{font-size:0.86rem;color:var(--fg);margin-top:3px;}
+
+@media (max-width:1100px){
+  .topbar,.navbar{padding:0 40px;}
+  .footer{padding:60px 40px 0;}
+  .footer-grid{grid-template-columns:1fr 1fr;gap:40px;}
+  .hero-body{padding:calc(var(--topbar-h) + var(--nav-h) + 24px) 40px 60px;}
+  .hero-corner{right:40px;}
+  .featured{padding:80px 40px;}
+  .about-strip{padding:80px 40px;gap:60px;}
+  .gallery-strip-head{padding:0 40px;}
+  .reserve-section{padding:80px 40px;}
+}
+
+@media (max-width:900px){
+  .hero{height:auto;min-height:100svh;}
+  .hero-body{
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    padding:calc(var(--topbar-h) + var(--nav-h) + 60px) 32px 80px;
+    gap:0;
+    min-height:calc(100svh - var(--topbar-h) - var(--nav-h));
+  }
+  .hero-left{max-width:100%;display:flex;flex-direction:column;align-items:center;}
+  .hero-right{display:none;}
+  .hero-h1{font-size:clamp(2.4rem,8vw,3.8rem);line-height:1.1;}
+  .hero-tag{margin-bottom:14px;font-size:0.60rem;letter-spacing:0.26em;}
+  .hero-p{border-left:none;border-top:1px solid var(--gold);padding:16px 0 0;margin-top:20px;font-size:0.85rem;text-align:center;max-width:460px;}
+  .hero-cta{margin-top:28px;justify-content:center;gap:14px;flex-wrap:wrap;}
+  .btn-gold,.btn-outline{font-size:0.70rem;padding:13px 32px;}
+  .hero-corner{display:none;}
+  .featured-cards{grid-template-columns:repeat(2,1fr);gap:2px;}
+  .about-strip{grid-template-columns:1fr;gap:48px;padding:80px 40px;}
+  .featured-header{flex-direction:column;align-items:flex-start;}
+  .gallery-cell{height:220px;}
+  .reserve-inner{grid-template-columns:1fr;gap:48px;}
+  .reserve-section{padding:80px 40px;}
+  .featured{padding:80px 40px;}
+  .logo-name{font-size:1.4rem;letter-spacing:0.14em;}
+}
+
+@media (max-width:768px){
+  :root{--topbar-h:0px;--nav-h:60px;}
+  .topbar{display:none;}
+  .navbar{padding:0 20px;top:0;}
+  .navbar.topbar-gone{top:0;}
+  .nav-links,.nav-cta{display:none;}
+  .burger{display:flex;}
+  .logo{gap:10px;}
+  .logo-mark{width:32px;height:32px;}
+  .logo-mark svg{width:14px;height:14px;}
+  .logo-name{font-size:1.1rem;letter-spacing:0.12em;}
+  .hero{min-height:100svh;}
+  .hero-body{padding:calc(var(--nav-h) + 50px) 24px 70px;min-height:calc(100svh - var(--nav-h));}
+  .hero-h1{font-size:clamp(2.2rem,8vw,3.2rem);}
+  .hero-p{font-size:0.82rem;padding-top:14px;margin-top:18px;max-width:400px;}
+  .hero-cta{margin-top:26px;gap:12px;}
+  .btn-gold,.btn-outline{font-size:0.68rem;padding:12px 28px;}
+  .featured{padding:60px 24px;}
+  .featured-cards{grid-template-columns:1fr;gap:2px;}
+  .about-strip{padding:60px 24px;}
+  .gallery-strip-head{padding:0 24px;}
+  .reserve-section{padding:60px 24px;}
+  .footer{padding:50px 20px 0;}
+  .footer-grid{grid-template-columns:1fr;gap:32px;}
+  .footer-bottom{flex-direction:column;gap:8px;text-align:center;}
+  .form-grid{grid-template-columns:1fr;gap:0;}
+  .chat-window{right:10px;bottom:80px;width:calc(100vw - 20px);max-width:380px;}
+  .chat-fab{right:16px;bottom:18px;}
+  .chat-hint{right:16px;bottom:82px;}
+}
+
+@media (max-width:600px){
+  .gallery-row{flex-wrap:wrap;}
+  .gallery-cell{flex:0 0 calc(50% - 1.5px);height:180px;}
+}
+
+@media (max-width:480px){
+  .logo-name{font-size:0.85rem;letter-spacing:0.10em;}
+  .logo{gap:8px;}
+  .logo-mark{width:28px;height:28px;}
+  .logo-mark svg{width:12px;height:12px;}
+  .hero-body{padding:calc(var(--nav-h) + 40px) 20px 60px;}
+  .hero-h1{font-size:clamp(1.9rem,9vw,2.6rem);line-height:1.15;}
+  .hero-h1 .sub-line{font-size:0.48em;margin-top:8px;}
+  .hero-tag{font-size:0.56rem;gap:8px;letter-spacing:0.24em;}
+  .hero-tag::before,.hero-tag::after{width:16px;}
+  .hero-p{font-size:0.78rem;line-height:1.65;padding-top:12px;margin-top:16px;max-width:340px;}
+  .hero-cta{flex-direction:column;align-items:stretch;gap:10px;width:100%;max-width:300px;margin-top:24px;}
+  .hero-cta .btn-gold,.hero-cta .btn-outline{justify-content:center;width:100%;padding:13px 24px;font-size:0.66rem;}
+  .featured{padding:50px 20px;}
+  .featured-header{margin-bottom:48px;}
+  .section-title{font-size:clamp(2.2rem,7vw,3.2rem);}
+  .about-strip{padding:50px 20px;gap:40px;}
+  .reserve-section{padding:50px 20px;}
+  .gallery-cell{height:160px;}
+  .form-wrap{padding:28px 20px;}
+  .form-submit{font-size:0.68rem;padding:14px;}
+  .mobile-drawer a{font-size:2.2rem;padding:12px 0;}
+  .mobile-drawer .drawer-cta{font-size:0.68rem;padding:14px 28px;margin-top:28px;}
+}
+  </style>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400;1,600&family=DM+Sans:wght@300;400;500;600&family=Playfair+Display:ital,wght@1,400;1,700&display=swap" rel="stylesheet"/>
+</head>
+<body>
+
+  <div class="topbar" id="topbar">
+    <div class="topbar-left">
+      <div class="topbar-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+        <span>New York</span>
+      </div>
+      <div class="topbar-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+        <span>Mon–Fri 8:00 AM – 9:00 PM</span>
+      </div>
+    </div>
+    <div class="topbar-right">
+      <a href="#" class="topbar-social" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 9h3V6h-3c-2 0-3 1.5-3 3v3H8v3h3v6h3v-6h3l1-3h-4V9c0-.6.4-1 1-1z"/></svg></a>
+      <a href="#" class="topbar-social" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="4"/><circle cx="12" cy="12" r="3"/><circle cx="17.5" cy="6.5" r="0.5"/></svg></a>
+      <a href="#" class="topbar-social" aria-label="TikTok"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3c1.5 2 3.5 3 6 3v2c-2 0-3.7-.6-5-1.5V14a5 5 0 1 1-5-5"/></svg></a>
+      <a href="#" class="topbar-social" aria-label="GitHub"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a10 10 0 0 0-3 19c.5.1.7-.2.7-.5v-1.7c-3 .6-3.6-1.3-3.6-1.3-.5-1.2-1.2-1.5-1.2-1.5-1-.6.1-.6.1-.6 1 .1 1.6 1 1.6 1 1 1.7 2.5 1.2 3.1.9.1-.7.4-1.2.7-1.5-2.4-.3-4.9-1.2-4.9-5.2a4 4 0 0 1 1-2.8c-.1-.3-.4-1.3.1-2.7 0 0 .8-.2 2.7 1a9 9 0 0 1 5 0c1.9-1.2 2.7-1 2.7-1 .5 1.4.2 2.4.1 2.7a4 4 0 0 1 1 2.8c0 4-2.5 4.9-4.9 5.2.4.4.7 1.1.7 2.2v2.5c0 .3.2.6.7.5A10 10 0 0 0 12 2z"/></svg></a>
+    </div>
+  </div>
+
+  <nav class="navbar" id="navbar">
+    <a href="index.html" class="logo">
+      <div class="logo-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M18 8h1a4 4 0 0 1 0 8h-1"/><path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"/><line x1="6" y1="1" x2="6" y2="4"/><line x1="10" y1="1" x2="10" y2="4"/><line x1="14" y1="1" x2="14" y2="4"/></svg></div>
+      <span class="logo-name">The Coffee Corner Café</span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="index.html" class="active">Home</a></li>
+      <li><a href="menu.html">Menu</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="contact.html">Contact</a></li>
+      <li><a href="#reserve" class="nav-cta">Reserve a Table</a></li>
+    </ul>
+    <button class="burger" id="burger" aria-label="Toggle menu"><span></span><span></span><span></span></button>
+  </nav>
+
+  <div class="mobile-drawer" id="mobileDrawer">
+    <a href="index.html">Home</a>
+    <a href="menu.html">Menu</a>
+    <a href="about.html">About</a>
+    <a href="contact.html">Contact</a>
+    <a href="#reserve" class="drawer-cta">Reserve a Table</a>
+    <div class="drawer-info">
+      <div class="topbar-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:13px;height:13px;color:var(--gold)"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg><span style="color:var(--fg-soft);font-size:0.75rem">New York</span></div>
+      <div class="topbar-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:13px;height:13px;color:var(--gold)"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg><span style="color:var(--fg-soft);font-size:0.75rem">Mon–Fri 8:00 AM – 9:00 PM</span></div>
+    </div>
+  </div>
+
+  <section class="hero" id="home">
+    <div class="hero-parallax">
+      <img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=1920&q=85&fit=crop" alt="RÆVN interior" />
+    </div>
+    <div class="hero-corner"></div>
+    <div class="hero-body">
+      <div class="hero-left fade-in">
+        <span class="hero-tag">Specialty Coffee · New York</span>
+        <h1 class="hero-h1">
+          <span class="plain-line">A Cup of</span>
+          <span class="italic-line">Warmth.</span>
+          <span class="sub-line">Where every sip tells a story.</span>
+        </h1>
+        <p class="hero-p">The Coffee Corner Café was established to provide customers with a comfortable and welcoming environment where they can enjoy quality coffee, delicious meals, and excellent customer service. Our goal is to create a relaxing space for friends, families, and professionals.</p>
+        <div class="hero-cta">
+          <a href="menu.html" class="btn-gold">Explore the Menu</a>
+          <a href="about.html" class="btn-outline">Our Story</a>
+        </div>
+      </div>
+      <div class="hero-right fade-in" style="transition-delay:0.2s">
+        <div class="hero-card-stack">
+          <img class="hero-img-main" src="logo.jpg" alt="The Coffee Corner Café" />
+          <div class="hero-img-badge"><span class="num">6+</span><span class="label">Years<br>of Craft</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="strip" aria-hidden="true">
+    <div class="strip-track">
+      <span class="strip-item">Specialty Coffee</span><span class="strip-item">House Pastries</span><span class="strip-item">Artisan Teas</span><span class="strip-item">Cozy Ambiance</span><span class="strip-item">Free WiFi</span><span class="strip-item">Private Events</span><span class="strip-item">Seasonal Drinks</span><span class="strip-item">Local Roasts</span><span class="strip-item">Specialty Coffee</span><span class="strip-item">House Pastries</span><span class="strip-item">Artisan Teas</span><span class="strip-item">Cozy Ambiance</span><span class="strip-item">Free WiFi</span><span class="strip-item">Private Events</span><span class="strip-item">Seasonal Drinks</span><span class="strip-item">Local Roasts</span>
+    </div>
+  </div>
+
+  <section class="featured" id="featured">
+    <div class="featured-header fade-in">
+      <div>
+        <span class="eyebrow">Fan Favorites</span>
+        <h2 class="section-title">Our Most<br><em>Beloved</em> Cups</h2>
+      </div>
+      <a href="menu.html" class="btn-outline">View Full Menu</a>
+    </div>
+    <div class="featured-cards">
+      <div class="feat-card fade-in">
+        <img class="feat-card-img" src="https://images.unsplash.com/photo-1541167760496-1628856ab772?w=600&q=85&fit=crop" alt="Signature Latte" />
+        <span class="feat-card-tag">Signature</span>
+        <div class="feat-card-body">
+          <h4>Leng's Signature Latte</h4>
+          <p>Our specialty coffee made with premium beans. A customer favorite at The Coffee Corner Café.</p>
+          <div class="feat-card-footer"><span class="feat-price">₱185</span><button class="feat-order">Order Now</button></div>
+        </div>
+      </div>
+      <div class="feat-card fade-in" style="transition-delay:0.1s">
+        <img class="feat-card-img" src="https://images.unsplash.com/photo-1497935586351-b67a49e012bf?w=600&q=85&fit=crop" alt="Honey Lavender" />
+        <span class="feat-card-tag">Seasonal</span>
+        <div class="feat-card-body">
+          <h4>Honey Lavender Brew</h4>
+          <p>Cold-brewed coffee swirled with lavender syrup, local honey, and a splash of cream. Floral and calm.</p>
+          <div class="feat-card-footer"><span class="feat-price">₱210</span><button class="feat-order">Order Now</button></div>
+        </div>
+      </div>
+      <div class="feat-card fade-in" style="transition-delay:0.2s">
+        <img class="feat-card-img" src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?w=600&q=85&fit=crop" alt="Dark Roast" />
+        <span class="feat-card-tag">Bold Pick</span>
+        <div class="feat-card-body">
+          <h4>Midnight Cold Brew</h4>
+          <p>18-hour steeped dark roast, served over hand-chipped ice. Smooth, strong, zero bitterness.</p>
+          <div class="feat-card-footer"><span class="feat-price">₱170</span><button class="feat-order">Order Now</button></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="about-strip">
+    <div class="about-img-group fade-in">
+      <img class="about-img-main" src="https://images.unsplash.com/photo-1445116572660-236099ec97a0?w=800&q=85&fit=crop" alt="RÆVN corner" />
+      <img class="about-img-accent" src="https://images.unsplash.com/photo-1572442388796-11668a67e53d?w=400&q=85&fit=crop" alt="Brewing coffee" />
+      <div class="about-img-line"></div>
+    </div>
+    <div class="about-content fade-in" style="transition-delay:0.15s">
+      <span class="eyebrow">Our Philosophy</span>
+      <h2 class="section-title">More Than<br>Just a <em>Café</em></h2>
+      <div class="gold-line"></div>
+      <p>The Coffee Corner Café was established to provide customers with a comfortable and welcoming environment where they can enjoy quality coffee, delicious meals, and excellent customer service.</p>
+      <p>Every corner of our café was designed to help you slow down — warm light, honest wood, the smell of fresh grounds in the air. We want you to linger.</p>
+      <a href="about.html" class="btn-gold" style="margin-top:8px">Read Our Story</a>
+    </div>
+  </section>
+
+  <section class="gallery-strip">
+    <div class="gallery-strip-head fade-in">
+      <span class="eyebrow">The Atmosphere</span>
+      <h2 class="section-title">Come <em>Settle</em> In</h2>
+      <div class="gold-line"></div>
+    </div>
+    <div class="gallery-row">
+      <div class="gallery-cell"><img src="https://images.unsplash.com/photo-1554118811-1e0d58224f24?w=700&q=85&fit=crop" alt="Café corner" /><div class="gallery-cell-label">The Corner Nook</div></div>
+      <div class="gallery-cell"><img src="https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?w=700&q=85&fit=crop" alt="Coffee bar" /><div class="gallery-cell-label">The Coffee Bar</div></div>
+      <div class="gallery-cell"><img src="https://images.unsplash.com/photo-1506619216599-9d16d0903dfd?w=700&q=85&fit=crop" alt="Pastries" /><div class="gallery-cell-label">Fresh Pastries Daily</div></div>
+      <div class="gallery-cell"><img src="https://images.unsplash.com/photo-1464983953574-0892a716854b?w=700&q=85&fit=crop" alt="Latte art" /><div class="gallery-cell-label">Latte Art</div></div>
+      <div class="gallery-cell"><img src="https://images.unsplash.com/photo-1521017432531-fbd92d768814?w=700&q=85&fit=crop" alt="Reading nook" /><div class="gallery-cell-label">Reading Nooks</div></div>
+    </div>
+  </section>
+
+  <section class="reserve-section" id="reserve">
+    <div class="reserve-inner">
+      <div class="fade-in">
+        <span class="eyebrow">Book a Table</span>
+        <h2 class="section-title">Reserve Your<br><em>Spot</em></h2>
+        <div class="gold-line"></div>
+        <p>Planning a quiet study session, a date, or a small group gathering? Let us know and we'll have your spot ready.</p>
+        <div class="reserve-info">
+          <div class="r-info-item"><div class="r-info-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2A19.79 19.79 0 0 1 11.82 19a19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.53 2.18h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg></div><div><div class="r-info-label">Phone</div><div class="r-info-val">+1 (800) 000 729</div></div></div>
+          <div class="r-info-item"><div class="r-info-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg></div><div><div class="r-info-label">Email</div><div class="r-info-val">info@coffeecorner.com</div></div></div>
+          <div class="r-info-item"><div class="r-info-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></div><div><div class="r-info-label">Address</div><div class="r-info-val">New York</div></div></div>
+        </div>
+      </div>
+      <div class="form-wrap fade-in" style="transition-delay:0.15s">
+        <div id="reserveContent">
+          <h3 style="font-family:var(--font-display);font-weight:300;font-size:1.8rem;letter-spacing:0.06em;margin-bottom:28px;">Reserve a Table</h3>
+          <form id="reserveForm" action="https://formsubmit.co/info@coffeecorner.com" method="POST">
+            <input type="hidden" name="_subject" value="☕ New Table Reservation — The Coffee Corner Café">
+            <input type="hidden" name="_captcha" value="false">
+            <input type="hidden" name="_template" value="table">
+            <div class="form-grid">
+              <div class="form-group"><label>Your Name <em>*</em></label><input type="text" name="Name" placeholder="Ana Santos" required /></div>
+              <div class="form-group"><label>Email <em>*</em></label><input type="email" name="_replyto" placeholder="ana@email.com" required /></div>
+            </div>
+            <div class="form-grid">
+              <div class="form-group"><label>Phone</label><input type="tel" name="Phone" placeholder="+63 9XX XXX XXXX" /></div>
+              <div class="form-group"><label>Date <em>*</em></label><input type="date" name="Date" required /></div>
+            </div>
+            <div class="form-grid">
+              <div class="form-group"><label>Time <em>*</em></label><input type="time" name="Time" required /></div>
+              <div class="form-group"><label>Party Size <em>*</em></label><select name="Party Size" required style="cursor:pointer"><option value="" disabled selected>Select…</option><option>1 person</option><option>2 people</option><option>3–4 people</option><option>5–8 people</option><option>9+ people (event)</option></select></div>
+            </div>
+            <div class="form-group"><label>Special Requests</label><textarea name="Message" placeholder="Dietary needs, celebration, seating preference…" style="min-height:90px"></textarea></div>
+            <button type="submit" class="form-submit">☕ Confirm Reservation</button>
+          </form>
+        </div>
+        <div class="form-success" id="reserveSuccess">
+          <div class="success-icon">☕</div>
+          <h3>You're All Set!</h3>
+          <p>We've received your reservation. Expect a confirmation email shortly.</p>
+          <button class="reset-btn" onclick="resetForm('reserveContent','reserveSuccess','reserveForm')">Make Another</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <span class="logo-name" style="font-family:var(--font-display);font-size:1.5rem;letter-spacing:0.18em;display:block;margin-bottom:16px">The Coffee Corner Café</span>
+        <p>A comfortable and welcoming environment where you can enjoy quality coffee, delicious meals, and excellent customer service in New York.</p>
+        <div class="footer-socials">
+          <a href="#" class="footer-social" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 9h3V6h-3c-2 0-3 1.5-3 3v3H8v3h3v6h3v-6h3l1-3h-4V9c0-.6.4-1 1-1z"/></svg></a>
+          <a href="#" class="footer-social" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="4"/><circle cx="12" cy="12" r="3"/><circle cx="17.5" cy="6.5" r="0.5"/></svg></a>
+          <a href="#" class="footer-social" aria-label="TikTok"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3c1.5 2 3.5 3 6 3v2c-2 0-3.7-.6-5-1.5V14a5 5 0 1 1-5-5"/></svg></a>
+          <a href="#" class="footer-social" aria-label="GitHub"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a10 10 0 0 0-3 19c.5.1.7-.2.7-.5v-1.7c-3 .6-3.6-1.3-3.6-1.3-.5-1.2-1.2-1.5-1.2-1.5-1-.6.1-.6.1-.6 1 .1 1.6 1 1.6 1 1 1.7 2.5 1.2 3.1.9.1-.7.4-1.2.7-1.5-2.4-.3-4.9-1.2-4.9-5.2a4 4 0 0 1 1-2.8c-.1-.3-.4-1.3.1-2.7 0 0 .8-.2 2.7 1a9 9 0 0 1 5 0c1.9-1.2 2.7-1 2.7-1 .5 1.4.2 2.4.1 2.7a4 4 0 0 1 1 2.8c0 4-2.5 4.9-4.9 5.2.4.4.7 1.1.7 2.2v2.5c0 .3.2.6.7.5A10 10 0 0 0 12 2z"/></svg></a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h5>Navigate</h5>
+        <ul class="footer-links">
+          <li><a href="index.html">Home</a></li><li><a href="menu.html">Menu</a></li><li><a href="about.html">About</a></li><li><a href="contact.html">Contact</a></li><li><a href="#reserve">Book a Table</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5>Contact</h5>
+        <ul class="footer-links">
+          <li>New York</li>
+          <li>+1 (800) 000 729</li>
+          <li>info@coffeecorner.com</li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5>Hours</h5>
+        <ul class="footer-hours">
+          <li><span>Mon – Sat</span><span>9:00 AM – 6:00 PM</span></li>
+          <li><span>Sunday</span><span>Closed</span></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p class="footer-copy">&copy; 2025 <span>The Coffee Corner Café</span>. All rights reserved.</p>
+      <p class="footer-copy">Brewed with <span>love</span> in New York.</p>
+    </div>
+  </footer>
+
+  <div class="chat-hint" id="chatHint">Need help? Chat with us ☕</div>
+  <button class="chat-fab" id="chatFab" aria-label="Open chat">
+    <span class="icon-open"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></span>
+    <span class="icon-close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></span>
+  </button>
+  <div class="chat-window" id="chatWindow">
+    <div class="chat-head">
+      <div class="chat-head-av"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8h1a4 4 0 0 1 0 8h-1"/><path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"/><line x1="6" y1="1" x2="6" y2="4"/><line x1="10" y1="1" x2="10" y2="4"/><line x1="14" y1="1" x2="14" y2="4"/></svg></div>
+      <div><div class="chat-head-name">The Coffee Corner Bot</div><div class="chat-head-status"><span class="status-dot"></span> Online — Ask me anything</div></div>
+      <button class="chat-x" id="chatClose" aria-label="Close chat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
+    </div>
+    <div class="chat-msgs" id="chatMsgs">
+      <div class="msg bot">
+        <div class="msg-av"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:12px;height:12px;color:var(--gold)"><path d="M18 8h1a4 4 0 0 1 0 8h-1"/><path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"/><line x1="6" y1="1" x2="6" y2="4"/><line x1="10" y1="1" x2="10" y2="4"/><line x1="14" y1="1" x2="14" y2="4"/></svg></div>
+        <div class="msg-bubble">Hello! ☕ Welcome to The Coffee Corner Café! I'm your virtual assistant — ask me about our menu, hours, location, or reservations!</div>
+      </div>
+    </div>
+    <div class="chat-quick" id="chatQuick">
+      <button class="quick-btn" data-q="What are your opening hours?">Hours</button>
+      <button class="quick-btn" data-q="Where are you located?">Location</button>
+      <button class="quick-btn" data-q="What's on the menu?">Menu</button>
+      <button class="quick-btn" data-q="How do I make a reservation?">Reserve</button>
+      <button class="quick-btn" data-q="Do you have WiFi?">WiFi</button>
+      <button class="quick-btn" data-q="Tell me about The Coffee Corner Café">About</button>
+    </div>
+    <div class="chat-input-row">
+      <input class="chat-input" id="chatInputEl" type="text" placeholder="Ask me anything…" maxlength="200" />
+      <button class="chat-send" id="chatSendBtn" aria-label="Send"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg></button>
+    </div>
+  </div>
+
+  <script>
+(function(){
+  const topbar=document.getElementById('topbar'),navbar=document.getElementById('navbar');
+  if(!navbar)return;
+  window.addEventListener('scroll',()=>{
+    const y=window.scrollY;
+    if(topbar){y>10?(topbar.classList.add('scrolled'),navbar.classList.add('topbar-gone')):(topbar.classList.remove('scrolled'),navbar.classList.remove('topbar-gone'));}
+  },{passive:true});
+})();
+
+(function(){
+  const burger=document.getElementById('burger'),drawer=document.getElementById('mobileDrawer');
+  if(!burger||!drawer)return;
+  const open=()=>{burger.classList.add('open');drawer.classList.add('open');document.body.style.overflow='hidden';};
+  const close=()=>{burger.classList.remove('open');drawer.classList.remove('open');document.body.style.overflow='';};
+  burger.addEventListener('click',()=>burger.classList.contains('open')?close():open());
+  drawer.addEventListener('click',e=>{if(e.target===drawer)close();});
+  drawer.querySelectorAll('a').forEach(a=>a.addEventListener('click',close));
+  window.closeMenu=close;
+})();
+
+(function(){
+  const fab=document.getElementById('chatFab'),win=document.getElementById('chatWindow'),hint=document.getElementById('chatHint'),closeBtn=document.getElementById('chatClose'),msgsEl=document.getElementById('chatMsgs'),inputEl=document.getElementById('chatInputEl'),sendBtn=document.getElementById('chatSendBtn'),quickEl=document.getElementById('chatQuick');
+  if(!fab||!win)return;
+  const KB=[
+    {keys:['hour','open','close','time','schedule','bukas'],reply:"We're open Monday to Saturday, 9:00 AM – 6:00 PM. Closed on Sundays. ☕"},
+    {keys:['locat','address','where','find','map','go'],reply:"The Coffee Corner Café is at New York. We look forward to seeing you! 🏡"},
+    {keys:['menu','food','drink','coffee','eat','serve','offer','product'],reply:"We serve specialty coffees, house teas, pastries, light meals, and seasonal drinks. Check our Menu page for the full lineup! ☕🥐"},
+    {keys:['wifi','wi-fi','internet','connect'],reply:"Yes! We have free high-speed WiFi for all guests. Password is at the counter. 📶"},
+    {keys:['reserv','book','table','seat','event','private'],reply:"You can reserve a table or book our space for private events via the Contact page or call us at +63 917 548 3921. 📅"},
+    {keys:['phone','call','contact','reach','number'],reply:"Call or message us at +63 917 548 3921, or email ravecalangi@gmail.com. We respond within the day! 📞"},
+    {keys:['park','parking'],reply:"We have limited street parking in front and a small private lot beside the café. Arrive early on weekends! 🚗"},
+    {keys:['price','cost','how much','magkano','expensive'],reply:"Our drinks start at ₱120 and go up to ₱280 for specialty lattes. Pastries are ₱80–₱180. Worth every sip! ✨"},
+    {keys:['vegan','vegetarian','dairy-free','oat milk','almond'],reply:"Absolutely! We offer oat milk, almond milk, and soy milk alternatives. Several pastries are also vegan-friendly. 🌱"},
+    {keys:['about','story','who','history','founded'],reply:"The Coffee Corner Café is your destination for great coffee experiences in New York. We'd love to have you visit! ☕💛"},
+    {keys:['hello','hi','hey','kumusta','good morning','good afternoon'],reply:"Hello there! Welcome to The Coffee Corner Café ☕ How can I help you today?"},
+    {keys:['thank','thanks','salamat','appreciate'],reply:"You're so welcome! See you at the café soon. ☕💛"},
+    {keys:['bye','goodbye','paalam'],reply:"Goodbye! Visit us soon — coffee's always on. ☕"}
+  ];
+  const getReply=msg=>{const l=msg.toLowerCase();for(const e of KB){if(e.keys.some(k=>l.includes(k)))return e.reply;}return"Hmm, I'm not sure about that one! 😊 Feel free to message us at ravecalangi@gmail.com or call +63 917 548 3921.";};
+  const botAv=`<div class="msg-av"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8h1a4 4 0 0 1 0 8h-1"/><path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"/><line x1="6" y1="1" x2="6" y2="4"/><line x1="10" y1="1" x2="10" y2="4"/><line x1="14" y1="1" x2="14" y2="4"/></svg></div>`;
+  const addMsg=(text,type)=>{const d=document.createElement('div');d.className=`msg ${type}`;d.innerHTML=type==='bot'?`${botAv}<div class="msg-bubble">${text}</div>`:`<div class="msg-bubble">${text}</div>`;msgsEl.appendChild(d);msgsEl.scrollTop=msgsEl.scrollHeight;};
+  const showTyping=()=>{const d=document.createElement('div');d.className='msg bot';d.id='typingInd';d.innerHTML=`${botAv}<div class="typing-bubble"><span></span><span></span><span></span></div>`;msgsEl.appendChild(d);msgsEl.scrollTop=msgsEl.scrollHeight;};
+  const hideTyping=()=>{const el=document.getElementById('typingInd');if(el)el.remove();};
+  const handleSend=()=>{const v=inputEl.value.trim();if(!v)return;addMsg(v,'user');inputEl.value='';showTyping();setTimeout(()=>{hideTyping();addMsg(getReply(v),'bot');},700);};
+  const openChat=()=>{fab.classList.add('open');win.classList.add('open');if(hint)hint.style.display='none';inputEl.focus();};
+  const closeChat=()=>{fab.classList.remove('open');win.classList.remove('open');};
+  fab.addEventListener('click',()=>fab.classList.contains('open')?closeChat():openChat());
+  if(closeBtn)closeBtn.addEventListener('click',closeChat);
+  sendBtn.addEventListener('click',handleSend);
+  inputEl.addEventListener('keydown',e=>{if(e.key==='Enter')handleSend();});
+  if(quickEl)quickEl.querySelectorAll('.quick-btn').forEach(btn=>btn.addEventListener('click',()=>{const q=btn.dataset.q;addMsg(q,'user');showTyping();setTimeout(()=>{hideTyping();addMsg(getReply(q),'bot');},700);}));
+  setTimeout(()=>{if(hint)hint.style.display='none';},5000);
+})();
+
+function initForm(formId,contentId,successId){
+  const form=document.getElementById(formId);
+  if(!form)return;
+  form.addEventListener('submit',function(){const btn=form.querySelector('.form-submit');if(btn){btn.disabled=true;btn.textContent='Sending…';}});
+  if(new URLSearchParams(window.location.search).get('sent')==='true'){const content=document.getElementById(contentId),success=document.getElementById(successId);if(content&&success){content.style.display='none';success.classList.add('show');}}
+}
+
+window.resetForm=function(contentId,successId,formId){
+  const content=document.getElementById(contentId),success=document.getElementById(successId),form=document.getElementById(formId);
+  if(content)content.style.display='';if(success)success.classList.remove('show');if(form)form.reset();
+  const btn=form?form.querySelector('.form-submit'):null;
+  if(btn){btn.disabled=false;btn.textContent='Send Message';}
+  window.history.replaceState({},'said',' ');
+};
+
+document.addEventListener('DOMContentLoaded',()=>{
+  initForm('contactForm','formContent','formSuccess');
+  initForm('reserveForm','reserveContent','reserveSuccess');
+});
+
+(function(){
+  const heroBg=document.querySelector('.hero-parallax');
+  if(!heroBg)return;
+  window.addEventListener('scroll',()=>{heroBg.style.transform=`translateY(${window.scrollY*0.3}px)`;},{passive:true});
+})();
+
+(function(){
+  const els=document.querySelectorAll('.fade-in');
+  if(!els.length)return;
+  const obs=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');obs.unobserve(e.target);}});},{threshold:0.12});
+  els.forEach(el=>obs.observe(el));
+})();
+  </script>
+</body>
+</html>

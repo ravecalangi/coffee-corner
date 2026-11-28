@@ -1,0 +1,1666 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Menu — The Coffee Corner Café</title>
+  <style>
+/* =============================================
+   The Coffee Corner Café — Global Stylesheet
+   Vibe: Cozy Luxury Minimalism
+   Palette: Deep navy + gold + soft light
+   ============================================= */
+
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400;1,600&family=DM+Sans:wght@300;400;500;600&family=Playfair+Display:ital,wght@1,400;1,700&display=swap');
+
+/* ─── CSS Variables ─── */
+:root {
+  --bg:         #0F172A;
+  --bg2:        #1E293B;
+  --bg3:        #243044;
+  --fg:         #F8FAFC;
+  --fg-soft:    #CBD5E1;
+  --muted:      #94A3B8;
+  --gold:       #CBA135;
+  --gold-light: #E8C668;
+  --gold-dark:  #A07C24;
+  --border:     rgba(203,161,53,0.15);
+  --border-soft:rgba(248,250,252,0.08);
+
+  --font-display: 'Cormorant Garamond', serif;
+  --font-serif:   'Playfair Display', serif;
+  --font-body:    'DM Sans', sans-serif;
+
+  --topbar-h:  40px;
+  --nav-h:     72px;
+  --radius:    4px;
+  --transition: 0.3s cubic-bezier(0.4,0,0.2,1);
+}
+
+/* ─── Reset ─── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; font-size: 16px; overflow-x: hidden; overflow-y: scroll; }
+body {
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-body);
+  min-height: 100vh;
+  overflow: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+img { display: block; max-width: 100%; }
+a { color: inherit; text-decoration: none; }
+button { cursor: pointer; border: none; background: none; font-family: inherit; }
+ul { list-style: none; }
+
+/* ─── Utilities ─── */
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  font-family: var(--font-body);
+  font-size: 0.65rem;
+  font-weight: 600;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 14px;
+}
+.eyebrow::before, .eyebrow::after {
+  content: '';
+  display: block;
+  width: 24px;
+  height: 1px;
+  background: var(--gold);
+}
+.section-title {
+  font-family: var(--font-display);
+  font-weight: 300;
+  font-size: clamp(2.8rem, 5vw, 4.8rem);
+  line-height: 1.0;
+  letter-spacing: -0.01em;
+}
+.section-title em {
+  font-style: italic;
+  color: var(--gold);
+}
+.gold-line {
+  width: 48px;
+  height: 1px;
+  background: var(--gold);
+  margin: 20px 0 28px;
+}
+.btn-gold {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: var(--gold);
+  color: var(--bg);
+  font-family: var(--font-body);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  padding: 14px 36px;
+  border: none;
+  transition: var(--transition);
+}
+.btn-gold:hover {
+  background: var(--gold-light);
+  transform: translateY(-2px);
+  box-shadow: 0 12px 32px rgba(203,161,53,0.25);
+}
+.btn-outline {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: transparent;
+  color: var(--gold);
+  font-family: var(--font-body);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  padding: 13px 36px;
+  border: 1px solid var(--gold);
+  transition: var(--transition);
+}
+.btn-outline:hover {
+  background: var(--gold);
+  color: var(--bg);
+}
+
+/* ─── Topbar ─── */
+.topbar {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  height: var(--topbar-h);
+  background: var(--bg);
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 80px;
+  z-index: 300;
+  font-size: 0.68rem;
+  color: var(--muted);
+  letter-spacing: 0.12em;
+  transition: opacity 0.3s, transform 0.3s;
+}
+.topbar.scrolled { opacity: 0; transform: translateY(-100%); pointer-events: none; }
+.topbar-left, .topbar-right {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+}
+.topbar-item { display: flex; align-items: center; gap: 7px; }
+.topbar-item svg { width: 12px; height: 12px; color: var(--gold); flex-shrink: 0; }
+.topbar-item span { color: var(--fg-soft); }
+.topbar-social {
+  width: 24px; height: 24px;
+  border: 1px solid var(--border-soft);
+  display: flex; align-items: center; justify-content: center;
+  transition: var(--transition);
+}
+.topbar-social:hover { border-color: var(--gold); background: rgba(203,161,53,0.1); }
+.topbar-social svg { width: 11px; height: 11px; }
+
+/* ─── Navbar ─── */
+.navbar {
+  position: fixed;
+  top: var(--topbar-h);
+  left: 0; right: 0;
+  height: var(--nav-h);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 80px;
+  background: rgba(15,23,42,0.92);
+  backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--border);
+  z-index: 299;
+  transition: top 0.35s ease, background 0.3s;
+}
+.navbar.topbar-gone { top: 0; background: rgba(15,23,42,0.98); }
+
+/* Logo */
+.logo { display: flex; align-items: center; gap: 12px; }
+.logo-mark {
+  width: 36px; height: 36px;
+  border: 1px solid var(--gold);
+  display: flex; align-items: center; justify-content: center;
+  position: relative;
+}
+.logo-mark::before {
+  content: '';
+  position: absolute;
+  inset: 3px;
+  border: 1px solid rgba(203,161,53,0.3);
+}
+.logo-mark svg { width: 16px; height: 16px; color: var(--gold); }
+.logo-name {
+  font-family: var(--font-display);
+  font-size: 1.7rem;
+  font-weight: 300;
+  letter-spacing: 0.18em;
+  color: var(--fg);
+  text-transform: uppercase;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 100%;
+}
+.logo-name span { color: var(--gold); }
+
+/* Nav links */
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+.nav-links a {
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.20em;
+  text-transform: uppercase;
+  color: var(--muted);
+  padding: 8px 14px;
+  transition: color 0.2s;
+  position: relative;
+}
+.nav-links a::after {
+  content: '';
+  position: absolute;
+  bottom: 4px; left: 14px; right: 14px;
+  height: 1px;
+  background: var(--gold);
+  transform: scaleX(0);
+  transition: transform 0.3s;
+}
+.nav-links a:hover, .nav-links a.active { color: var(--fg); }
+.nav-links a:hover::after, .nav-links a.active::after { transform: scaleX(1); }
+.nav-cta {
+  background: var(--gold);
+  color: var(--bg) !important;
+  font-size: 0.68rem !important;
+  font-weight: 700 !important;
+  padding: 10px 24px !important;
+  letter-spacing: 0.16em !important;
+  margin-left: 8px;
+  transition: var(--transition) !important;
+}
+.nav-cta::after { display: none !important; }
+.nav-cta:hover { background: var(--gold-light) !important; }
+
+/* Burger */
+.burger {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  width: 36px; height: 36px;
+  border: 1px solid var(--border);
+  padding: 8px;
+  z-index: 2;
+  transition: border-color 0.2s;
+}
+.burger:hover { border-color: var(--gold); }
+.burger span {
+  display: block; height: 1.5px;
+  background: var(--fg);
+  transition: 0.3s;
+  transform-origin: center;
+}
+.burger.open span:nth-child(1) { transform: translateY(6.5px) rotate(45deg); }
+.burger.open span:nth-child(2) { opacity: 0; transform: scaleX(0); }
+.burger.open span:nth-child(3) { transform: translateY(-6.5px) rotate(-45deg); }
+
+/* Mobile drawer */
+.mobile-drawer {
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: rgba(15,23,42,0.97);
+  backdrop-filter: blur(20px);
+  z-index: 298;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 80px 40px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s;
+}
+.mobile-drawer.open { opacity: 1; pointer-events: all; }
+.mobile-drawer a {
+  font-family: var(--font-display);
+  font-size: 3rem;
+  font-weight: 300;
+  letter-spacing: 0.06em;
+  color: var(--fg-soft);
+  padding: 14px 0;
+  border-bottom: 1px solid var(--border-soft);
+  transition: color 0.2s;
+  display: block;
+}
+.mobile-drawer a:hover { color: var(--gold); }
+.mobile-drawer .drawer-cta {
+  margin-top: 32px;
+  background: var(--gold);
+  color: var(--bg);
+  font-family: var(--font-body);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.20em;
+  text-transform: uppercase;
+  padding: 16px 36px;
+  text-align: center;
+  display: block;
+}
+.drawer-info {
+  margin-top: 48px;
+  display: flex;
+  gap: 24px;
+  flex-wrap: wrap;
+}
+.drawer-info .topbar-item { font-size: 0.72rem; }
+
+/* ─── PAGE HERO (inner pages) ─── */
+.page-hero {
+  padding-top: calc(var(--topbar-h) + var(--nav-h));
+  min-height: 420px;
+  display: flex;
+  align-items: flex-end;
+  position: relative;
+  overflow: hidden;
+}
+.page-hero-bg {
+  position: absolute; inset: 0;
+}
+.page-hero-bg img {
+  width: 100%; height: 100%;
+  object-fit: cover;
+  filter: brightness(0.2) saturate(0.4);
+}
+.page-hero-bg::after {
+  content: '';
+  position: absolute; inset: 0;
+  background: linear-gradient(to top, var(--bg) 0%, rgba(15,23,42,0.5) 60%, transparent 100%);
+}
+.page-hero-content {
+  position: relative; z-index: 2;
+  padding: 70px 80px 80px;
+}
+.page-hero-content h1 {
+  font-family: var(--font-display);
+  font-weight: 300;
+  font-size: clamp(3.5rem, 8vw, 7rem);
+  line-height: 0.92;
+  letter-spacing: -0.01em;
+  text-transform: uppercase;
+}
+.page-hero-content h1 em {
+  font-style: italic;
+  color: var(--gold);
+}
+.page-hero-line {
+  position: absolute; bottom: 0; left: 0; right: 0;
+  height: 1px;
+  background: linear-gradient(to right, var(--gold), transparent);
+}
+
+/* ─── FOOTER ─── */
+.footer {
+  background: var(--bg);
+  border-top: 1px solid var(--border);
+  padding: 72px 80px 0;
+}
+.footer-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 1fr;
+  gap: 56px;
+  padding-bottom: 56px;
+  border-bottom: 1px solid var(--border);
+}
+.footer-brand .logo-name {
+  font-size: 1.5rem;
+  display: block;
+  margin-bottom: 16px;
+}
+.footer-brand p {
+  font-size: 0.82rem;
+  color: var(--muted);
+  line-height: 1.85;
+  max-width: 280px;
+  margin-bottom: 24px;
+}
+.footer-socials { display: flex; gap: 10px; }
+.footer-social {
+  width: 36px; height: 36px;
+  border: 1px solid var(--border);
+  display: flex; align-items: center; justify-content: center;
+  transition: var(--transition);
+}
+.footer-social:hover { border-color: var(--gold); background: rgba(203,161,53,0.1); }
+.footer-social svg { width: 14px; height: 14px; color: var(--muted); }
+.footer-social:hover svg { color: var(--gold); }
+.footer-col h5 {
+  font-family: var(--font-body);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 22px;
+}
+.footer-links {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.footer-links a {
+  font-size: 0.82rem;
+  color: var(--muted);
+  transition: color 0.2s;
+  letter-spacing: 0.02em;
+}
+.footer-links a:hover { color: var(--fg); }
+.footer-links li { font-size: 0.82rem; color: var(--muted); }
+.footer-hours li {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.80rem;
+  color: var(--muted);
+  padding: 8px 0;
+  border-bottom: 1px solid var(--border-soft);
+}
+.footer-hours li span:last-child { color: var(--fg-soft); }
+.footer-bottom {
+  padding: 22px 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.footer-copy { font-size: 0.74rem; color: var(--muted); }
+.footer-copy span { color: var(--gold); }
+
+/* ─── CHATBOT ─── */
+.chat-fab {
+  position: fixed;
+  bottom: 28px; right: 28px;
+  width: 54px; height: 54px;
+  background: var(--gold);
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  z-index: 1000;
+  box-shadow: 0 8px 32px rgba(203,161,53,0.40);
+  transition: transform 0.25s, opacity 0.25s;
+}
+.chat-fab:hover { transform: scale(1.08); }
+.chat-fab .icon-open { display: flex; align-items: center; justify-content: center; }
+.chat-fab .icon-close { display: none; align-items: center; justify-content: center; }
+.chat-fab.open .icon-open { display: none; }
+.chat-fab.open .icon-close { display: flex; }
+.chat-fab svg { width: 22px; height: 22px; color: var(--bg); }
+
+.chat-hint {
+  position: fixed;
+  bottom: 96px; right: 28px;
+  background: var(--bg3);
+  border: 1px solid var(--border);
+  color: var(--fg);
+  font-size: 0.76rem;
+  padding: 9px 16px;
+  border-radius: 12px 12px 0 12px;
+  z-index: 999;
+  white-space: nowrap;
+  animation: hintFade 0.4s ease-out forwards;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.4);
+  pointer-events: none;
+}
+.chat-hint::after {
+  content: '';
+  position: absolute;
+  bottom: -7px; right: 16px;
+  border-left: 7px solid transparent;
+  border-top: 7px solid var(--bg3);
+}
+@keyframes hintFade { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+
+.chat-window {
+  position: fixed;
+  bottom: 92px; right: 28px;
+  width: 360px;
+  height: 480px;
+  max-height: calc(100vh - 110px);
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  z-index: 1000;
+  display: none;
+  flex-direction: column;
+  overflow: hidden;
+  box-shadow: 0 16px 56px rgba(0,0,0,0.6);
+}
+.chat-window.open { display: flex; animation: chatIn 0.26s ease-out; }
+@keyframes chatIn { from { opacity: 0; transform: translateY(12px) scale(0.98); } to { opacity: 1; transform: translateY(0) scale(1); } }
+
+.chat-head {
+  background: linear-gradient(135deg, var(--bg3), #2d3d52);
+  border-bottom: 1px solid var(--border);
+  padding: 16px 18px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-shrink: 0;
+}
+.chat-head-av {
+  width: 36px; height: 36px;
+  background: rgba(203,161,53,0.15);
+  border: 1px solid var(--gold);
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+}
+.chat-head-av svg { width: 16px; height: 16px; color: var(--gold); }
+.chat-head-name {
+  font-family: var(--font-display);
+  font-size: 1rem;
+  letter-spacing: 0.08em;
+  color: var(--fg);
+  line-height: 1;
+}
+.chat-head-status {
+  font-size: 0.65rem;
+  color: var(--muted);
+  margin-top: 3px;
+  display: flex; align-items: center; gap: 5px;
+}
+.status-dot {
+  width: 6px; height: 6px;
+  background: #4ade80;
+  border-radius: 50%;
+}
+.chat-x {
+  margin-left: auto;
+  width: 28px; height: 28px;
+  background: rgba(255,255,255,0.06);
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  transition: background 0.2s;
+}
+.chat-x:hover { background: rgba(255,255,255,0.12); }
+.chat-x svg { width: 12px; height: 12px; color: var(--muted); }
+
+.chat-msgs {
+  flex: 1;
+  overflow-y: auto;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  scroll-behavior: smooth;
+}
+.chat-msgs::-webkit-scrollbar { width: 3px; }
+.chat-msgs::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+
+.msg { display: flex; gap: 8px; max-width: 88%; }
+.msg.bot { align-self: flex-start; }
+.msg.user { align-self: flex-end; flex-direction: row-reverse; }
+.msg-av {
+  width: 26px; height: 26px;
+  background: rgba(203,161,53,0.12);
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0; margin-top: 2px;
+}
+.msg-av svg { width: 12px; height: 12px; color: var(--gold); }
+.msg-bubble {
+  padding: 9px 13px;
+  border-radius: 12px;
+  font-size: 0.80rem;
+  line-height: 1.6;
+}
+.msg.bot .msg-bubble {
+  background: var(--bg3);
+  color: var(--fg);
+  border-radius: 3px 12px 12px 12px;
+}
+.msg.user .msg-bubble {
+  background: var(--gold);
+  color: var(--bg);
+  border-radius: 12px 3px 12px 12px;
+}
+.typing-bubble {
+  display: flex; gap: 4px; align-items: center;
+  padding: 10px 13px;
+  background: var(--bg3);
+  border-radius: 3px 12px 12px 12px;
+  width: fit-content;
+}
+.typing-bubble span {
+  width: 6px; height: 6px;
+  background: var(--muted);
+  border-radius: 50%;
+  animation: bounce 1.2s infinite;
+}
+.typing-bubble span:nth-child(2) { animation-delay: 0.2s; }
+.typing-bubble span:nth-child(3) { animation-delay: 0.4s; }
+@keyframes bounce {
+  0%,60%,100% { transform: translateY(0); opacity: 0.5; }
+  30% { transform: translateY(-5px); opacity: 1; }
+}
+
+.chat-quick {
+  padding: 0 16px 10px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.quick-btn {
+  background: transparent;
+  color: var(--gold);
+  border: 1px solid rgba(203,161,53,0.3);
+  font-size: 0.70rem;
+  padding: 5px 12px;
+  border-radius: 20px;
+  transition: var(--transition);
+  font-family: var(--font-body);
+  white-space: nowrap;
+}
+.quick-btn:hover { background: var(--gold); color: var(--bg); border-color: var(--gold); }
+
+.chat-input-row {
+  padding: 12px 16px;
+  display: flex;
+  gap: 8px;
+  border-top: 1px solid var(--border-soft);
+  flex-shrink: 0;
+  align-items: center;
+}
+.chat-input {
+  flex: 1;
+  background: var(--bg3);
+  border: 1px solid var(--border-soft);
+  color: var(--fg);
+  font-family: var(--font-body);
+  font-size: 0.80rem;
+  padding: 9px 13px;
+  border-radius: 8px;
+  outline: none;
+  transition: border-color 0.2s;
+}
+.chat-input::placeholder { color: var(--muted); }
+.chat-input:focus { border-color: var(--gold); }
+.chat-send {
+  width: 36px; height: 36px;
+  background: var(--gold);
+  border-radius: 8px;
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+  transition: var(--transition);
+}
+.chat-send:hover { background: var(--gold-light); transform: scale(1.05); }
+.chat-send svg { width: 15px; height: 15px; color: var(--bg); }
+
+/* ─── FORM STYLES (shared) ─── */
+.form-wrap {
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  padding: 44px 40px;
+  position: relative;
+}
+.form-wrap::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 1px;
+  background: var(--gold);
+}
+.form-group { margin-bottom: 22px; }
+.form-group label {
+  display: block;
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 8px;
+}
+.form-group label em { color: var(--gold); font-style: normal; }
+.form-group input,
+.form-group textarea,
+.form-group select {
+  width: 100%;
+  padding: 13px 16px;
+  font-size: 0.88rem;
+  font-family: var(--font-body);
+  color: var(--fg);
+  background: var(--bg3);
+  border: 1px solid var(--border-soft);
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+  border-radius: 0;
+  appearance: none;
+}
+.form-group input::placeholder,
+.form-group textarea::placeholder { color: rgba(148,163,184,0.4); }
+.form-group input:focus,
+.form-group textarea:focus,
+.form-group select:focus {
+  border-color: var(--gold);
+  box-shadow: 0 0 0 3px rgba(203,161,53,0.10);
+}
+.form-group textarea { resize: vertical; min-height: 120px; line-height: 1.65; }
+.form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+.form-submit {
+  width: 100%;
+  padding: 15px;
+  background: var(--gold);
+  color: var(--bg);
+  font-family: var(--font-body);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  border: none;
+  cursor: pointer;
+  transition: var(--transition);
+  margin-top: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+.form-submit:hover { background: var(--gold-light); transform: translateY(-2px); }
+.form-submit:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
+
+/* Success state */
+.form-success {
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 60px 20px;
+  min-height: 320px;
+}
+.form-success.show { display: flex; }
+.success-icon {
+  font-size: 48px;
+  margin-bottom: 20px;
+  animation: pop 0.4s cubic-bezier(0.34,1.56,0.64,1);
+}
+@keyframes pop { from { transform: scale(0); } to { transform: scale(1); } }
+.form-success h3 {
+  font-family: var(--font-display);
+  font-size: 2rem;
+  font-weight: 300;
+  letter-spacing: 0.08em;
+  margin-bottom: 10px;
+}
+.form-success p { font-size: 0.84rem; color: var(--muted); line-height: 1.7; max-width: 260px; }
+.reset-btn {
+  margin-top: 24px;
+  padding: 10px 28px;
+  font-family: var(--font-body);
+  font-size: 0.70rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  background: transparent;
+  color: var(--gold);
+  border: 1px solid var(--gold);
+  cursor: pointer;
+  transition: var(--transition);
+}
+.reset-btn:hover { background: var(--gold); color: var(--bg); }
+
+/* ─── MAP ─── */
+.map-placeholder {
+  width: 100%;
+  height: 400px;
+  background: var(--bg3);
+  border: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  color: var(--muted);
+  font-size: 0.82rem;
+  letter-spacing: 0.08em;
+  position: relative;
+  overflow: hidden;
+}
+.map-placeholder::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: 
+    repeating-linear-gradient(0deg, transparent, transparent 59px, var(--border-soft) 59px, var(--border-soft) 60px),
+    repeating-linear-gradient(90deg, transparent, transparent 59px, var(--border-soft) 59px, var(--border-soft) 60px);
+}
+.map-placeholder svg { width: 32px; height: 32px; color: var(--gold); position: relative; z-index: 1; }
+.map-placeholder span { position: relative; z-index: 1; }
+
+/* ─── RESPONSIVE ─── */
+@media (max-width: 1100px) {
+  .topbar,
+  .navbar { padding: 0 40px; }
+  .page-hero-content { padding: 60px 40px 70px; }
+  .footer { padding: 60px 40px 0; }
+  .footer-grid { grid-template-columns: 1fr 1fr; gap: 40px; }
+}
+
+@media (max-width: 768px) {
+  :root { --topbar-h: 0px; --nav-h: 60px; }
+  .topbar { display: none; }
+  .navbar { padding: 0 20px; top: 0; }
+  .navbar.topbar-gone { top: 0; }
+  .nav-links, .nav-cta { display: none; }
+  .burger { display: flex; }
+  .logo { gap: 10px; }
+  .logo-mark { width: 32px; height: 32px; }
+  .logo-mark svg { width: 14px; height: 14px; }
+  .logo-name { font-size: 1.1rem; letter-spacing: 0.12em; }
+  .page-hero-content { padding: 40px 20px 60px; }
+  .footer { padding: 50px 20px 0; }
+  .footer-grid { grid-template-columns: 1fr; gap: 32px; }
+  .footer-bottom { flex-direction: column; gap: 8px; text-align: center; }
+  .form-grid { grid-template-columns: 1fr; gap: 0; }
+  .chat-window { right: 10px; bottom: 80px; width: calc(100vw - 20px); max-width: 380px; }
+  .chat-fab { right: 16px; bottom: 18px; }
+  .chat-hint { right: 16px; bottom: 82px; }
+}
+
+@media (max-width: 480px) {
+  .page-hero-content { padding: 32px 16px 48px; }
+  .form-wrap { padding: 28px 16px; }
+}
+
+  </style>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400;1,600&family=DM+Sans:wght@300;400;500;600&family=Playfair+Display:ital,wght@1,400;1,700&display=swap" rel="stylesheet"/>
+  <style>
+    .fade-in { opacity: 0; transform: translateY(24px); transition: opacity 0.7s ease, transform 0.7s ease; }
+    .fade-in.visible { opacity: 1; transform: translateY(0); }
+
+    /* Filter bar */
+    .filter-bar {
+      background: var(--bg2);
+      border-bottom: 1px solid var(--border);
+      padding: 0 80px;
+      display: flex;
+      align-items: center;
+      gap: 0;
+      position: sticky;
+      top: var(--nav-h);
+      z-index: 100;
+      overflow-x: auto;
+    }
+    .filter-bar::-webkit-scrollbar { height: 0; }
+    .filter-btn {
+      font-family: var(--font-body);
+      font-size: 0.66rem;
+      font-weight: 700;
+      letter-spacing: 0.20em;
+      text-transform: uppercase;
+      color: var(--muted);
+      padding: 18px 22px;
+      border: none;
+      border-bottom: 2px solid transparent;
+      background: transparent;
+      cursor: pointer;
+      transition: 0.2s;
+      white-space: nowrap;
+    }
+    .filter-btn:hover { color: var(--fg); }
+    .filter-btn.active { color: var(--gold); border-bottom-color: var(--gold); }
+
+    /* Menu sections */
+    .menu-body { padding: 80px 80px 100px; }
+    .menu-section { margin-bottom: 80px; }
+    .menu-section.hidden { display: none; }
+    .menu-section-head {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      margin-bottom: 40px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid var(--border);
+    }
+    .menu-section-head h2 {
+      font-family: var(--font-display);
+      font-size: clamp(2rem, 4vw, 3rem);
+      font-weight: 300;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+    .menu-section-head h2 em { font-style: italic; color: var(--gold); }
+    .section-count {
+      font-size: 0.65rem;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      color: var(--muted);
+      border: 1px solid var(--border);
+      padding: 4px 12px;
+      white-space: nowrap;
+    }
+
+    /* Menu grid */
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2px;
+    }
+    .menu-card {
+      background: var(--bg2);
+      overflow: hidden;
+      position: relative;
+      transition: transform 0.35s ease;
+    }
+    .menu-card:hover { transform: translateY(-5px); }
+    .menu-card-img-wrap { position: relative; overflow: hidden; height: 220px; }
+    .menu-card-img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      filter: saturate(0.9) brightness(0.85);
+      transition: filter 0.45s, transform 0.5s;
+      display: block;
+    }
+    .menu-card:hover .menu-card-img {
+      filter: saturate(1.1) brightness(0.95);
+      transform: scale(1.05);
+    }
+    .menu-card-badge {
+      position: absolute;
+      top: 14px; right: 14px;
+      background: var(--gold);
+      color: var(--bg);
+      font-size: 0.58rem;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      padding: 4px 10px;
+    }
+    .menu-card-body {
+      padding: 20px 22px 24px;
+      border-top: 1px solid var(--border);
+    }
+    .menu-card-body h4 {
+      font-family: var(--font-display);
+      font-size: 1.3rem;
+      font-weight: 400;
+      letter-spacing: 0.04em;
+      margin-bottom: 7px;
+    }
+    .menu-card-body p {
+      font-size: 0.79rem;
+      color: var(--muted);
+      line-height: 1.65;
+      margin-bottom: 16px;
+    }
+    .menu-card-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .menu-price {
+      font-family: var(--font-display);
+      font-size: 1.5rem;
+      font-weight: 300;
+      color: var(--gold);
+    }
+    .order-btn {
+      font-size: 0.65rem;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--gold);
+      background: transparent;
+      border: 1px solid rgba(203,161,53,0.35);
+      padding: 7px 16px;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+    .order-btn:hover { background: var(--gold); color: var(--bg); border-color: var(--gold); }
+
+    /* CTA band */
+    .menu-cta-band {
+      background: var(--bg2);
+      border-top: 1px solid var(--border);
+      padding: 60px 80px;
+      text-align: center;
+    }
+    .menu-cta-band h3 {
+      font-family: var(--font-display);
+      font-size: clamp(1.6rem, 3.5vw, 2.8rem);
+      font-weight: 300;
+      letter-spacing: 0.04em;
+      margin-bottom: 12px;
+    }
+    .menu-cta-band h3 em { font-style: italic; color: var(--gold); }
+    .menu-cta-band p { font-size: 0.85rem; color: var(--muted); max-width: 420px; margin: 0 auto 28px; line-height: 1.75; }
+
+    @media (max-width: 1100px) {
+      .filter-bar { padding: 0 40px; }
+      .menu-body { padding: 60px 40px 80px; }
+      .menu-grid { grid-template-columns: repeat(2, 1fr); }
+      .menu-cta-band { padding: 50px 40px; }
+    }
+    @media (max-width: 768px) {
+      .filter-bar { padding: 0 20px; top: var(--nav-h); }
+      .menu-body { padding: 40px 20px 60px; }
+      .menu-grid { grid-template-columns: 1fr; }
+      .menu-cta-band { padding: 40px 20px; }
+    }
+    @media (max-width: 480px) {
+      .logo-name { font-size: 0.85rem; letter-spacing: 0.10em; }
+      .logo { gap: 8px; }
+      .logo-mark { width: 28px; height: 28px; }
+      .logo-mark svg { width: 12px; height: 12px; }
+      .filter-bar { padding: 0 12px; overflow-x: auto; flex-wrap: nowrap; }
+      .filter-btn { white-space: nowrap; flex-shrink: 0; padding: 10px 14px; font-size: 0.62rem; }
+      .menu-body { padding: 32px 16px 48px; }
+      .menu-cta-band { padding: 32px 16px; }
+      .menu-card-body { padding: 16px 18px 20px; }
+      .page-hero-content { padding: 32px 16px 48px; }
+      .form-wrap { padding: 28px 16px; }
+      .mobile-drawer a { font-size: 2.2rem; padding: 12px 0; }
+      .mobile-drawer .drawer-cta { font-size: 0.68rem; padding: 14px 28px; margin-top: 28px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- TOPBAR -->
+  <div class="topbar" id="topbar">
+    <div class="topbar-left">
+      <div class="topbar-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+        <span>New York</span>
+      </div>
+      <div class="topbar-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+        <span>Mon–Fri 8:00 AM – 9:00 PM</span>
+      </div>
+    </div>
+    <div class="topbar-right">
+
+  <!-- Facebook -->
+  <a href="#" class="topbar-social" aria-label="Facebook">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M14 9h3V6h-3c-2 0-3 1.5-3 3v3H8v3h3v6h3v-6h3l1-3h-4V9c0-.6.4-1 1-1z"/>
+    </svg>
+  </a>
+
+  <!-- Instagram -->
+  <a href="#" class="topbar-social" aria-label="Instagram">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="4" y="4" width="16" height="16" rx="4"/>
+      <circle cx="12" cy="12" r="3"/>
+      <circle cx="17.5" cy="6.5" r="0.5"/>
+    </svg>
+  </a>
+
+  <!-- TikTok (simplified note icon style) -->
+  <a href="#" class="topbar-social" aria-label="TikTok">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M14 3c1.5 2 3.5 3 6 3v2c-2 0-3.7-.6-5-1.5V14a5 5 0 1 1-5-5"/>
+    </svg>
+  </a>
+
+  <!-- GitHub -->
+  <a href="#" class="topbar-social" aria-label="GitHub">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M12 2a10 10 0 0 0-3 19c.5.1.7-.2.7-.5v-1.7c-3 .6-3.6-1.3-3.6-1.3-.5-1.2-1.2-1.5-1.2-1.5-1-.6.1-.6.1-.6 1 .1 1.6 1 1.6 1 1 1.7 2.5 1.2 3.1.9.1-.7.4-1.2.7-1.5-2.4-.3-4.9-1.2-4.9-5.2a4 4 0 0 1 1-2.8c-.1-.3-.4-1.3.1-2.7 0 0 .8-.2 2.7 1a9 9 0 0 1 5 0c1.9-1.2 2.7-1 2.7-1 .5 1.4.2 2.4.1 2.7a4 4 0 0 1 1 2.8c0 4-2.5 4.9-4.9 5.2.4.4.7 1.1.7 2.2v2.5c0 .3.2.6.7.5A10 10 0 0 0 12 2z"/>
+    </svg>
+  </a>
+
+</div>
+  </div>
+
+  <!-- NAVBAR -->
+  <nav class="navbar" id="navbar">
+    <a href="index.html" class="logo">
+      <div class="logo-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M18 8h1a4 4 0 0 1 0 8h-1"/><path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"/><line x1="6" y1="1" x2="6" y2="4"/><line x1="10" y1="1" x2="10" y2="4"/><line x1="14" y1="1" x2="14" y2="4"/></svg></div>
+      <span class="logo-name">The Coffee Corner Café</span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="menu.html" class="active">Menu</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="contact.html">Contact</a></li>
+      <li><a href="index.html#reserve" class="nav-cta">Reserve a Table</a></li>
+    </ul>
+    <button class="burger" id="burger"><span></span><span></span><span></span></button>
+  </nav>
+
+  <div class="mobile-drawer" id="mobileDrawer">
+    <a href="index.html">Home</a><a href="menu.html">Menu</a>
+    <a href="about.html">About</a><a href="contact.html">Contact</a>
+    <a href="index.html#reserve" class="drawer-cta">Reserve a Table</a>
+  </div>
+
+  <!-- PAGE HERO -->
+  <section class="page-hero">
+    <div class="page-hero-bg"><img src="https://images.unsplash.com/photo-1442512595331-e89e73853f31?w=1920&q=80&fit=crop" alt="Menu hero" /></div>
+    <div class="page-hero-content">
+      <span class="eyebrow">Our Menu</span>
+      <h1>Crafted With<br><em>Intention</em></h1>
+    </div>
+    <div class="page-hero-line"></div>
+  </section>
+
+  <!-- FILTER BAR -->
+  <div class="filter-bar" id="filterBar">
+    <button class="filter-btn active" data-section="all">All</button>
+    <button class="filter-btn" data-section="espresso">Espresso</button>
+    <button class="filter-btn" data-section="cold">Cold Drinks</button>
+    <button class="filter-btn" data-section="tea">Teas</button>
+    <button class="filter-btn" data-section="pastry">Pastries</button>
+    <button class="filter-btn" data-section="food">Light Meals</button>
+  </div>
+
+  <!-- MENU BODY -->
+  <div class="menu-body">
+
+    <!-- ESPRESSO -->
+    <section class="menu-section fade-in" id="sec-espresso" data-cat="espresso">
+      <div class="menu-section-head">
+        <h2>Espress<em>o</em></h2>
+        <span class="section-count">6 Items</span>
+      </div>
+      <div class="menu-grid">
+        <div class="menu-card">
+          <div class="menu-card-img-wrap"><img class="menu-card-img" src="https://images.unsplash.com/photo-1541167760496-1628856ab772?w=600&q=85&fit=crop" alt="Leng's Signature Latte" /><span class="menu-card-badge">Signature</span></div>
+          <div class="menu-card-body"><h4>Leng's Signature Latte</h4><p>House blend espresso with steamed oat milk, vanilla, and a swirl of caramel. Our most-loved cup.</p><div class="menu-card-footer"><span class="menu-price">₱185</span><button class="order-btn">Order</button></div></div>
+        </div>
+        <div class="menu-card">
+          <div class="menu-card-img-wrap"><img class="menu-card-img" src="https://images.unsplash.com/photo-1510591509098-f4fdc6d0ff04?w=600&q=85&fit=crop" alt="Classic Flat White" /></div>
+          <div class="menu-card-body"><h4>Classic Flat White</h4><p>Double ristretto shots with velvety microfoam. Clean, strong, unapologetically coffee.</p><div class="menu-card-footer"><span class="menu-price">₱155</span><button class="order-btn">Order</button></div></div>
+        </div>
+        <div class="menu-card">
+          <div class="menu-card-img-wrap"><img class="menu-card-img" src="https://images.unsplash.com/photo-1596079890744-c1a0462d0975?w=600&q=85&fit=crop" alt="Brown Sugar Cortado" /><span class="menu-card-badge">New</span></div>
+          <div class="menu-card-body"><h4>Brown Sugar Cortado</h4><p>Equal parts espresso and steamed milk, sweetened with brown sugar syrup and cinnamon dust.</p><div class="menu-card-footer"><span class="menu-price">₱165</span><button class="order-btn">Order</button></div></div>
+        </div>
+        <div class="menu-card">
+          <div class="menu-card-img-wrap"><img class="menu-card-img" src="https://images.unsplash.com/photo-1485808191679-5f86510bd9d4?w=600&q=85&fit=crop" alt="Macchiato" /></div>
+          <div class="menu-card-body"><h4>Caramel Macchiato</h4><p>Vanilla-infused milk, two shots of espresso poured over top, finished with caramel drizzle.</p><div class="menu-card-footer"><span class="menu-price">₱170</span><button class="order-btn">Order</button></div></div>
+        </div>
+        <div class="menu-card">
+          <div class="menu-card-img-wrap"><img class="menu-card-img" src="https://images.unsplash.com/photo-1534778101976-62847782c213?w=600&q=85&fit=crop" alt="Americano" /></div>
+          <div class="menu-card-body"><h4>Long Black Americano</h4><p>Hot water poured over a double espresso. The purist's cup — bold, clean, no-frills.</p><div class="menu-card-footer"><span class="menu-price">₱120</span><button class="order-btn">Order</button></div></div>
+        </div>
+        <div class="menu-card">
+          <div class="menu-card-img-wrap"><img class="menu-card-img" src="https://images.unsplash.com/photo-1461023058943-07fcbe16d735?w=600&q=85&fit=crop" alt="Mocha" /></div>
+          <div class="menu-card-body"><h4>Dark Chocolate Mocha</h4><p>Rich dark cacao, house espresso, and steamed whole milk. Topped with whipped cream and cocoa powder.</p><div class="menu-card-footer"><span class="menu-price">₱190</span><button class="order-btn">Order</button></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- COLD DRINKS -->
+    <section class="menu-section fade-in" id="sec-cold" data-cat="cold">
+      <div class="menu-section-head">
+        <h2>Cold <em>Drinks</em></h2>
+        <span class="section-count">6 Items</span>
+      </div>
+      <div class="menu-grid">
+        <div class="menu-card">
+          <div class="menu-card-img-wrap"><img class="menu-card-img" src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?w=600&q=85&fit=crop" alt="Cold Brew" /><span class="menu-card-badge">Bold Pick</span></div>
+          <div class="menu-card-body"><h4>Midnight Cold Brew</h4><p>18-hour steeped dark roast, served over hand-chipped ice. Smooth, strong, zero bitterness.</p><div class="menu-card-footer"><span class="menu-price">₱170</span><button class="order-btn">Order</button></div></div>
+        </div>
+        <div class="menu-card">
+          <div class="menu-card-img-wrap"><img class="menu-card-img" src="https://images.unsplash.com/photo-1497935586351-b67a49e012bf?w=600&q=85&fit=crop" alt="Honey Lavender" /><span class="menu-card-badge">Seasonal</span></div>
+          <div class="menu-card-body"><h4>Honey Lavender Brew</h4><p>Cold brew swirled with lavender syrup, local honey, and a splash of cream. Floral and dreamy.</p><div class="menu-card-footer"><span class="menu-price">₱210</span><button class="order-btn">Order</button></div></div>
+        </div>
+        <div class="menu-card">
+          <div class="menu-card-img-wrap"><img class="menu-card-img" src="https://images.unsplash.com/photo-1556679343-c7306c1976bc?w=600&q=85&fit=crop" alt="Iced Matcha" /></div>
+          <div class="menu-card-body"><h4>Iced Ceremonial Matcha</h4><p>Japanese-grade matcha whisked to a smooth froth, poured over ice with oat milk and honey.</p><div class="menu-card-footer"><span class="menu-price">₱195</span><button class="order-btn">Order</button></div></div>
+        </div>
+        <div class="menu-card">
+          <div class="menu-card-img-wrap"><img class="menu-card-img" src="https://images.unsplash.com/photo-1572635196237-14b3f281503f?w=600&q=85&fit=crop" alt="Iced Latte" /></div>
+          <div class="menu-card-body"><h4>Vanilla Iced Latte</h4><p>Two shots of chilled espresso, vanilla syrup, and cold oat milk over ice. A cafe staple done right.</p><div class="menu-card-footer"><span class="menu-price">₱165</span><button class="order-btn">Order</button></div></div>
+        </div>
+        <div class="menu-card">
+          <div class="menu-card-img-wrap"><img class="menu-card-img" src="https://images.unsplash.com/photo-1615478503562-ec2d8aa0e24e?w=600&q=85&fit=crop" alt="Strawberry Lemonade" /></div>
+          <div class="menu-card-body"><h4>Strawberry Basil Lemonade</h4><p>Fresh lemon juice, strawberry purée, and basil syrup over sparkling water. Bright and refreshing.</p><div class="menu-card-footer"><span class="menu-price">₱155</span><button class="order-btn">Order</button></div></div>
+        </div>
+        <div class="menu-card">
+          <div class="menu-card-img-wrap"><img class="menu-card-img" src="https://images.unsplash.com/photo-1587734195342-ae295c0c4eb6?w=600&q=85&fit=crop" alt="Espresso Tonic" /><span class="menu-card-badge">New</span></div>
+          <div class="menu-card-body"><h4>Espresso Tonic Fizz</h4><p>A bright shot of espresso floated over chilled tonic water with a twist of citrus peel.</p><div class="menu-card-footer"><span class="menu-price">₱180</span><button class="order-btn">Order</button></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TEAS -->
+    <section class="menu-section fade-in" id="sec-tea" data-cat="tea">
+      <div class="menu-section-head">
+        <h2>Arti<em>san</em> Teas</h2>
+        <span class="section-count">4 Items</span>
+      </div>
+      <div class="menu-grid">
+        <div class="menu-card">
+          <div class="menu-card-img-wrap"><img class="menu-card-img" src="https://images.unsplash.com/photo-1556679343-c7306c1976bc?w=600&q=85&fit=crop" alt="Jasmine Tea" /><span class="menu-card-badge">Delicate</span></div>
+          <div class="menu-card-body"><h4>Jasmine Silver Needle</h4><p>Delicate white tea blended with fresh jasmine flowers. Served hot or iced in a clear glass pot.</p><div class="menu-card-footer"><span class="menu-price">₱145</span><button class="order-btn">Order</button></div></div>
+        </div>
+        <div class="menu-card">
+          <div class="menu-card-img-wrap"><img class="menu-card-img" src="https://images.unsplash.com/photo-1571934811356-5cc061b6821f?w=600&q=85&fit=crop" alt="Chai Latte" /></div>
+          <div class="menu-card-body"><h4>Masala Chai Latte</h4><p>House-brewed spiced chai with cardamom, cinnamon, and ginger — steamed with whole milk.</p><div class="menu-card-footer"><span class="menu-price">₱165</span><button class="order-btn">Order</button></div></div>
+        </div>
+        <div class="menu-card">
+          <div class="menu-card-img-wrap"><img class="menu-card-img" src="https://images.unsplash.com/photo-1563822249366-3efb23b8e0c9?w=600&q=85&fit=crop" alt="Hibiscus Tea" /></div>
+          <div class="menu-card-body"><h4>Hibiscus Rose Cooler</h4><p>Tart hibiscus petals steeped with dried rosebuds and served over ice. Beautiful and floral.</p><div class="menu-card-footer"><span class="menu-price">₱140</span><button class="order-btn">Order</button></div></div>
+        </div>
+        <div class="menu-card">
+          <div class="menu-card-img-wrap"><img class="menu-card-img" src="https://images.unsplash.com/photo-1544787219-7f47ccb76574?w=600&q=85&fit=crop" alt="Earl Grey" /></div>
+          <div class="menu-card-body"><h4>London Fog Earl Grey</h4><p>Strong earl grey steeped and blended with steamed lavender milk and a hint of vanilla.</p><div class="menu-card-footer"><span class="menu-price">₱160</span><button class="order-btn">Order</button></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PASTRIES -->
+    <section class="menu-section fade-in" id="sec-pastry" data-cat="pastry">
+      <div class="menu-section-head">
+        <h2>House <em>Pastries</em></h2>
+        <span class="section-count">5 Items</span>
+      </div>
+      <div class="menu-grid">
+        <div class="menu-card">
+          <div class="menu-card-img-wrap"><img class="menu-card-img" src="https://images.unsplash.com/photo-1509440159596-0249088772ff?w=600&q=85&fit=crop" alt="Croissant" /><span class="menu-card-badge">Daily Baked</span></div>
+          <div class="menu-card-body"><h4>Butter Croissant</h4><p>Laminated dough, baked fresh every morning. Crispy, airy, dangerously good with black coffee.</p><div class="menu-card-footer"><span class="menu-price">₱95</span><button class="order-btn">Order</button></div></div>
+        </div>
+        <div class="menu-card">
+          <div class="menu-card-img-wrap"><img class="menu-card-img" src="https://images.unsplash.com/photo-1558961363-fa8fdf82db35?w=600&q=85&fit=crop" alt="Muffin" /></div>
+          <div class="menu-card-body"><h4>Wild Blueberry Muffin</h4><p>Soft, moist muffins bursting with wild blueberries and finished with a lemon sugar glaze.</p><div class="menu-card-footer"><span class="menu-price">₱85</span><button class="order-btn">Order</button></div></div>
+        </div>
+        <div class="menu-card">
+          <div class="menu-card-img-wrap"><img class="menu-card-img" src="https://images.unsplash.com/photo-1565958011703-44f9829ba187?w=600&q=85&fit=crop" alt="Banana Bread" /><span class="menu-card-badge">Fan Fave</span></div>
+          <div class="menu-card-body"><h4>Brown Butter Banana Bread</h4><p>Dense, caramelized banana bread with browned butter, walnuts, and a pinch of sea salt.</p><div class="menu-card-footer"><span class="menu-price">₱100</span><button class="order-btn">Order</button></div></div>
+        </div>
+        <div class="menu-card">
+          <div class="menu-card-img-wrap"><img class="menu-card-img" src="https://images.unsplash.com/photo-1562440499-64c9a111f713?w=600&q=85&fit=crop" alt="Cinnamon Roll" /></div>
+          <div class="menu-card-body"><h4>Cardamom Cinnamon Roll</h4><p>Soft, pillowy roll with cardamom-brown sugar swirl, topped with cream cheese frosting.</p><div class="menu-card-footer"><span class="menu-price">₱120</span><button class="order-btn">Order</button></div></div>
+        </div>
+        <div class="menu-card">
+          <div class="menu-card-img-wrap"><img class="menu-card-img" src="https://images.unsplash.com/photo-1497034825429-c343d7c6a68f?w=600&q=85&fit=crop" alt="Canelé" /><span class="menu-card-badge">French</span></div>
+          <div class="menu-card-body"><h4>Vanilla Rum Canelé</h4><p>Dark caramelized crust with a custardy, rum-kissed interior. A small French delight.</p><div class="menu-card-footer"><span class="menu-price">₱80</span><button class="order-btn">Order</button></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- LIGHT MEALS -->
+    <section class="menu-section fade-in" id="sec-food" data-cat="food">
+      <div class="menu-section-head">
+        <h2>Light <em>Meals</em></h2>
+        <span class="section-count">4 Items</span>
+      </div>
+      <div class="menu-grid">
+        <div class="menu-card">
+          <div class="menu-card-img-wrap"><img class="menu-card-img" src="https://images.unsplash.com/photo-1525351484163-7529414344d8?w=600&q=85&fit=crop" alt="Egg Toast" /></div>
+          <div class="menu-card-body"><h4>Soft Egg & Avocado Toast</h4><p>Toasted sourdough with smashed avocado, soft-cooked egg, chili flakes, and lemon zest.</p><div class="menu-card-footer"><span class="menu-price">₱195</span><button class="order-btn">Order</button></div></div>
+        </div>
+        <div class="menu-card">
+          <div class="menu-card-img-wrap"><img class="menu-card-img" src="https://images.unsplash.com/photo-1547592180-85f173990554?w=600&q=85&fit=crop" alt="Salad" /></div>
+          <div class="menu-card-body"><h4>Roasted Veggie Grain Bowl</h4><p>Brown rice, roasted sweet potato, cherry tomatoes, and tahini dressing. Nourishing and filling.</p><div class="menu-card-footer"><span class="menu-price">₱220</span><button class="order-btn">Order</button></div></div>
+        </div>
+        <div class="menu-card">
+          <div class="menu-card-img-wrap"><img class="menu-card-img" src="https://images.unsplash.com/photo-1484723091739-30990ca98c5d?w=600&q=85&fit=crop" alt="Pancakes" /><span class="menu-card-badge">Weekend Only</span></div>
+          <div class="menu-card-body"><h4>Fluffy Japanese Pancakes</h4><p>Tall, jiggly soufflé pancakes served with maple butter, seasonal fruit, and powdered sugar.</p><div class="menu-card-footer"><span class="menu-price">₱250</span><button class="order-btn">Order</button></div></div>
+        </div>
+        <div class="menu-card">
+          <div class="menu-card-img-wrap"><img class="menu-card-img" src="https://images.unsplash.com/photo-1511690656952-34342bb7c2f2?w=600&q=85&fit=crop" alt="Bruschetta" /></div>
+          <div class="menu-card-body"><h4>Heirloom Tomato Bruschetta</h4><p>Grilled ciabatta with marinated heirloom tomatoes, fresh basil, aged balsamic, and burrata.</p><div class="menu-card-footer"><span class="menu-price">₱210</span><button class="order-btn">Order</button></div></div>
+        </div>
+      </div>
+    </section>
+
+  </div><!-- end menu-body -->
+
+  <!-- CTA BAND -->
+  <div class="menu-cta-band">
+    <h3>Want to visit in <em>person?</em></h3>
+    <p>Some things are best experienced with both hands around a warm cup. Come see us.</p>
+    <a href="index.html#reserve" class="btn-gold">Reserve a Table</a>
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <span class="logo-name" style="font-family:var(--font-display);font-size:1.5rem;letter-spacing:0.18em;display:block;margin-bottom:16px">The Coffee Corner Café</span>
+        <p>A comfortable and welcoming environment where you can enjoy quality coffee, delicious meals, and excellent customer service in New York.</p>
+        <div class="footer-socials">
+
+  <!-- Facebook -->
+  <a href="#" class="footer-social" aria-label="Facebook">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M14 9h3V6h-3c-2 0-3 1.5-3 3v3H8v3h3v6h3v-6h3l1-3h-4V9c0-.6.4-1 1-1z"/>
+    </svg>
+  </a>
+
+  <!-- Instagram -->
+  <a href="#" class="footer-social" aria-label="Instagram">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="4" y="4" width="16" height="16" rx="4"/>
+      <circle cx="12" cy="12" r="3"/>
+      <circle cx="17.5" cy="6.5" r="0.5"/>
+    </svg>
+  </a>
+
+  <!-- TikTok (minimal note-style) -->
+  <a href="#" class="footer-social" aria-label="TikTok">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M14 3c1.5 2 3.5 3 6 3v2c-2 0-3.7-.6-5-1.5V14a5 5 0 1 1-5-5"/>
+    </svg>
+  </a>
+
+  <!-- GitHub -->
+  <a href="#" class="footer-social" aria-label="GitHub">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M12 2a10 10 0 0 0-3 19c.5.1.7-.2.7-.5v-1.7c-3 .6-3.6-1.3-3.6-1.3-.5-1.2-1.2-1.5-1.2-1.5-1-.6.1-.6.1-.6 1 .1 1.6 1 1.6 1 1 1.7 2.5 1.2 3.1.9.1-.7.4-1.2.7-1.5-2.4-.3-4.9-1.2-4.9-5.2a4 4 0 0 1 1-2.8c-.1-.3-.4-1.3.1-2.7 0 0 .8-.2 2.7 1a9 9 0 0 1 5 0c1.9-1.2 2.7-1 2.7-1 .5 1.4.2 2.4.1 2.7a4 4 0 0 1 1 2.8c0 4-2.5 4.9-4.9 5.2.4.4.7 1.1.7 2.2v2.5c0 .3.2.6.7.5A10 10 0 0 0 12 2z"/>
+    </svg>
+  </a>
+
+</div>
+      </div>
+      <div class="footer-col"><h5>Navigate</h5><ul class="footer-links"><li><a href="index.html">Home</a></li><li><a href="menu.html">Menu</a></li><li><a href="about.html">About</a></li><li><a href="contact.html">Contact</a></li></ul></div>
+      <div class="footer-col"><h5>Contact</h5><ul class="footer-links"><li>New York</li><li>+1 (800) 000 729</li><li>info@coffeecorner.com</li></ul></div>
+      <div class="footer-col"><h5>Hours</h5><ul class="footer-hours"><li><span>Mon – Fri</span><span>8:00 AM – 9:00 PM</span></li><li><span>Saturday</span><span>9:00 AM – 10:00 PM</span></li><li><span>Sunday</span><span>10:00 AM – 8:00 PM</span></li></ul></div>
+    </div>
+    <div class="footer-bottom">
+      <p class="footer-copy"><!-- copyright -->&copy; 2025 <span>The Coffee Corner Café</span>. All rights reserved.</p>
+      <p class="footer-copy">Brewed with <span>love</span> in New York.</p>
+    </div>
+  </footer>
+
+  <!-- CHATBOT -->
+  <div class="chat-hint" id="chatHint">Ask about our menu ☕</div>
+  <button class="chat-fab" id="chatFab"><span class="icon-open"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></span><span class="icon-close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></span></button>
+  <div class="chat-window" id="chatWindow">
+    <div class="chat-head"><div class="chat-head-av"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8h1a4 4 0 0 1 0 8h-1"/><path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"/><line x1="6" y1="1" x2="6" y2="4"/><line x1="10" y1="1" x2="10" y2="4"/><line x1="14" y1="1" x2="14" y2="4"/></svg></div><div><div class="chat-head-name">The Coffee Corner Bot</div><div class="chat-head-status"><span class="status-dot"></span>Online — Ask me anything</div></div><button class="chat-x" id="chatClose"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button></div>
+    <div class="chat-msgs" id="chatMsgs"><div class="msg bot"><div class="msg-av"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:12px;height:12px;color:var(--gold)"><path d="M18 8h1a4 4 0 0 1 0 8h-1"/><path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"/><line x1="6" y1="1" x2="6" y2="4"/><line x1="10" y1="1" x2="10" y2="4"/><line x1="14" y1="1" x2="14" y2="4"/></svg></div><div class="msg-bubble">Hello! ☕ Welcome to The Coffee Corner Café! Ask me about our menu, hours, location, or reservations!</div></div></div>
+    <div class="chat-quick" id="chatQuick"><button class="quick-btn" data-q="What are your opening hours?">Hours</button><button class="quick-btn" data-q="Where are you located?">Location</button><button class="quick-btn" data-q="What's on the menu?">Menu</button><button class="quick-btn" data-q="How do I make a reservation?">Reserve</button></div>
+    <div class="chat-input-row"><input class="chat-input" id="chatInputEl" type="text" placeholder="Ask me anything…" maxlength="200" /><button class="chat-send" id="chatSendBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg></button></div>
+  </div>
+
+  <script>
+/* =============================================
+   The Coffee Corner Café — Global JavaScript
+   ============================================= */
+
+/* ─── TOPBAR HIDE ON SCROLL ─── */
+(function () {
+  const topbar = document.getElementById('topbar');
+  const navbar = document.getElementById('navbar');
+  if (!navbar) return;
+
+  let lastY = 0;
+  window.addEventListener('scroll', () => {
+    const y = window.scrollY;
+
+    // Hide topbar after scrolling past it
+    if (topbar) {
+      if (y > 10) {
+        topbar.classList.add('scrolled');
+        navbar.classList.add('topbar-gone');
+      } else {
+        topbar.classList.remove('scrolled');
+        navbar.classList.remove('topbar-gone');
+      }
+    }
+    lastY = y;
+  }, { passive: true });
+})();
+
+/* ─── MOBILE NAV ─── */
+(function () {
+  const burger = document.getElementById('burger');
+  const drawer = document.getElementById('mobileDrawer');
+  if (!burger || !drawer) return;
+
+  function openMenu() {
+    burger.classList.add('open');
+    drawer.classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+  function closeMenu() {
+    burger.classList.remove('open');
+    drawer.classList.remove('open');
+    document.body.style.overflow = '';
+  }
+
+  burger.addEventListener('click', () => {
+    burger.classList.contains('open') ? closeMenu() : openMenu();
+  });
+
+  // Close on backdrop click
+  drawer.addEventListener('click', (e) => {
+    if (e.target === drawer) closeMenu();
+  });
+
+  // Close on link click
+  drawer.querySelectorAll('a').forEach(a => {
+    a.addEventListener('click', closeMenu);
+  });
+
+  // Expose globally
+  window.closeMenu = closeMenu;
+})();
+
+/* ─── CHATBOT ─── */
+(function () {
+  const fab = document.getElementById('chatFab');
+  const win = document.getElementById('chatWindow');
+  const hint = document.getElementById('chatHint');
+  const closeBtn = document.getElementById('chatClose');
+  const msgsEl = document.getElementById('chatMsgs');
+  const inputEl = document.getElementById('chatInputEl');
+  const sendBtn = document.getElementById('chatSendBtn');
+  const quickEl = document.getElementById('chatQuick');
+
+  if (!fab || !win) return;
+
+  // Knowledge base
+  const KB = [
+    {
+      keys: ['hour', 'open', 'close', 'time', 'schedule', 'bukas'],
+      reply: "We're open Monday–Friday 8:00 AM – 9:00 PM, Saturday 9:00 AM – 10:00 PM, and Sunday 10:00 AM – 8:00 PM. ☕"
+    },
+    {
+      keys: ['locat', 'address', 'where', 'find', 'map', 'go'],
+      reply: "The Coffee Corner Café is in New York. We look forward to seeing you! 🏡"
+    },
+    {
+      keys: ['menu', 'food', 'drink', 'coffee', 'eat', 'serve', 'offer', 'product'],
+      reply: "We serve specialty coffees, house teas, pastries, light meals, and seasonal drinks. Check our Menu page for the full lineup! ☕🥐"
+    },
+    {
+      keys: ['wifi', 'wi-fi', 'internet', 'connect'],
+      reply: "Yes! We have free high-speed WiFi for all guests. Password is at the counter. 📶"
+    },
+    {
+      keys: ['reserv', 'book', 'table', 'seat', 'event', 'private'],
+      reply: "You can reserve a table or book our space for private events via the Contact page or call us at +1 (800) 000 729. 📅"
+    },
+    {
+      keys: ['phone', 'call', 'contact', 'reach', 'number'],
+      reply: "Call or message us at +1 (800) 000 729, or email info@coffeecorner.com. We respond within the day! 📞"
+    },
+    {
+      keys: ['park', 'parking'],
+      reply: "We have limited street parking in front and a small private lot beside the café. Arrive early on weekends! 🚗"
+    },
+    {
+      keys: ['price', 'cost', 'how much', 'magkano', 'expensive'],
+      reply: "Our drinks start at ₱120 and go up to ₱280 for specialty lattes. Pastries are ₱80–₱180. Worth every sip! ✨"
+    },
+    {
+      keys: ['vegan', 'vegetarian', 'dairy-free', 'oat milk', 'almond'],
+      reply: "Absolutely! We offer oat milk, almond milk, and soy milk alternatives. Several pastries are also vegan-friendly. 🌱"
+    },
+    {
+      keys: ['about', 'story', 'who', 'history', 'founded'],
+      reply: "The Coffee Corner Café provides a comfortable and welcoming environment in New York where you can enjoy quality coffee and delicious meals. We'd love to have you visit! ☕💛"
+    },
+    {
+      keys: ['hello', 'hi', 'hey', 'kumusta', 'good morning', 'good afternoon'],
+      reply: "Hello there! Welcome to The Coffee Corner Café ☕ How can I help you today?"
+    },
+    {
+      keys: ['thank', 'thanks', 'salamat', 'appreciate'],
+      reply: "You're so welcome! See you at the café soon. ☕💛"
+    },
+    {
+      keys: ['bye', 'goodbye', 'paalam'],
+      reply: "Goodbye! Visit us soon — coffee's always on. ☕"
+    }
+  ];
+
+  function getReply(msg) {
+    const lower = msg.toLowerCase();
+    for (const entry of KB) {
+      if (entry.keys.some(k => lower.includes(k))) return entry.reply;
+    }
+    return "Hmm, I'm not sure about that one! 😊 Feel free to message us at info@coffeecorner.com or call +1 (800) 000 729.";
+  }
+
+  function addMsg(text, type) {
+    const div = document.createElement('div');
+    div.className = `msg ${type}`;
+    if (type === 'bot') {
+      div.innerHTML = `
+        <div class="msg-av">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M18 8h1a4 4 0 0 1 0 8h-1"/><path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"/>
+            <line x1="6" y1="1" x2="6" y2="4"/><line x1="10" y1="1" x2="10" y2="4"/><line x1="14" y1="1" x2="14" y2="4"/>
+          </svg>
+        </div>
+        <div class="msg-bubble">${text}</div>`;
+    } else {
+      div.innerHTML = `<div class="msg-bubble">${text}</div>`;
+    }
+    msgsEl.appendChild(div);
+    msgsEl.scrollTop = msgsEl.scrollHeight;
+  }
+
+  function showTyping() {
+    const div = document.createElement('div');
+    div.className = 'msg bot';
+    div.id = 'typingInd';
+    div.innerHTML = `
+      <div class="msg-av">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M18 8h1a4 4 0 0 1 0 8h-1"/><path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"/>
+          <line x1="6" y1="1" x2="6" y2="4"/><line x1="10" y1="1" x2="10" y2="4"/><line x1="14" y1="1" x2="14" y2="4"/>
+        </svg>
+      </div>
+      <div class="typing-bubble"><span></span><span></span><span></span></div>`;
+    msgsEl.appendChild(div);
+    msgsEl.scrollTop = msgsEl.scrollHeight;
+  }
+
+  function hideTyping() {
+    const el = document.getElementById('typingInd');
+    if (el) el.remove();
+  }
+
+  function handleSend() {
+    const val = inputEl.value.trim();
+    if (!val) return;
+    addMsg(val, 'user');
+    inputEl.value = '';
+    showTyping();
+    setTimeout(() => {
+      hideTyping();
+      addMsg(getReply(val), 'bot');
+    }, 700);
+  }
+
+  // Open / close
+  function openChat() {
+    fab.classList.add('open');
+    win.classList.add('open');
+    if (hint) hint.style.display = 'none';
+    inputEl.focus();
+  }
+  function closeChat() {
+    fab.classList.remove('open');
+    win.classList.remove('open');
+  }
+
+  fab.addEventListener('click', () => fab.classList.contains('open') ? closeChat() : openChat());
+  if (closeBtn) closeBtn.addEventListener('click', closeChat);
+  sendBtn.addEventListener('click', handleSend);
+  inputEl.addEventListener('keydown', e => { if (e.key === 'Enter') handleSend(); });
+
+  // Quick buttons
+  if (quickEl) {
+    quickEl.querySelectorAll('.quick-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const q = btn.dataset.q;
+        addMsg(q, 'user');
+        showTyping();
+        setTimeout(() => {
+          hideTyping();
+          addMsg(getReply(q), 'bot');
+        }, 700);
+      });
+    });
+  }
+
+  // Auto-hide hint
+  setTimeout(() => { if (hint) hint.style.display = 'none'; }, 5000);
+})();
+
+/* ─── FORM HANDLING ─── */
+function initForm(formId, contentId, successId) {
+  const form = document.getElementById(formId);
+  if (!form) return;
+
+  form.addEventListener('submit', function (e) {
+    const btn = form.querySelector('.form-submit');
+    if (btn) {
+      btn.disabled = true;
+      btn.textContent = 'Sending…';
+    }
+    // Let formsubmit handle real submission
+    // But if using demo mode show success after timeout:
+    // For real: remove the e.preventDefault() line and let it POST
+  });
+
+  // Show success if redirected back
+  if (new URLSearchParams(window.location.search).get('sent') === 'true') {
+    const content = document.getElementById(contentId);
+    const success = document.getElementById(successId);
+    if (content && success) {
+      content.style.display = 'none';
+      success.classList.add('show');
+    }
+  }
+}
+
+window.resetForm = function (contentId, successId, formId) {
+  const content = document.getElementById(contentId);
+  const success = document.getElementById(successId);
+  const form = document.getElementById(formId);
+  if (content) content.style.display = '';
+  if (success) success.classList.remove('show');
+  if (form) form.reset();
+  const btn = form ? form.querySelector('.form-submit') : null;
+  if (btn) { btn.disabled = false; btn.textContent = 'Send Message'; }
+  window.history.replaceState({}, '', ' ');
+};
+
+// Init forms on pages that have them
+document.addEventListener('DOMContentLoaded', () => {
+  initForm('contactForm', 'formContent', 'formSuccess');
+  initForm('reserveForm', 'reserveContent', 'reserveSuccess');
+});
+
+/* ─── SUBTLE PARALLAX ON HERO ─── */
+(function () {
+  const heroBg = document.querySelector('.hero-parallax');
+  if (!heroBg) return;
+  window.addEventListener('scroll', () => {
+    const y = window.scrollY;
+    heroBg.style.transform = `translateY(${y * 0.3}px)`;
+  }, { passive: true });
+})();
+
+/* ─── INTERSECTION OBSERVER — fade in sections ─── */
+(function () {
+  const els = document.querySelectorAll('.fade-in');
+  if (!els.length) return;
+  const obs = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        obs.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12 });
+  els.forEach(el => obs.observe(el));
+})();
+
+  </script>
+  <script>
+    // Filter tabs
+    const filterBtns = document.querySelectorAll('.filter-btn');
+    const menuSections = document.querySelectorAll('.menu-section');
+    filterBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        filterBtns.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const target = btn.dataset.section;
+        menuSections.forEach(sec => {
+          if (target === 'all' || sec.dataset.cat === target) {
+            sec.classList.remove('hidden');
+          } else {
+            sec.classList.add('hidden');
+          }
+        });
+      });
+    });
+  </script>
+</body>
+</html>
